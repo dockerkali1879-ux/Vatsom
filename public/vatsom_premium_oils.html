@@ -17,10 +17,10 @@
     <!-- Google Identity Services & Cloudflare Turnstile -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Gothic Editorial Serif + Clean Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -33,6 +33,17 @@
                 charcoal: '#121212',
                 accentGold: '#c5a059',
                 waxRed: '#7c1d1d',
+                obsidian: '#08090B',
+                celestialCharcoal: '#141518',
+                graphite: '#222428',
+                ashGrey: '#77797D',
+                antiqueSilver: '#B8BBC0',
+                moonlitSilver: '#E0E2E5',
+                etherealWhite: '#F2F1ED',
+                mutedGold: '#A88743',
+                darkChampagne: '#8D7138',
+                neonGold: '#FFD34E',
+                goldenGlow: '#F4C95D'
             }
         };
     </script>
@@ -50,37 +61,138 @@
 
         :root {
             --scroll-vel: 0;
+            --celestial-obsidian: #08090B;
+            --celestial-charcoal: #141518;
+            --celestial-graphite: #222428;
+            --celestial-ash: #77797D;
+            --celestial-silver: #B8BBC0;
+            --celestial-moonlit: #E0E2E5;
+            --celestial-white: #F2F1ED;
+            --celestial-gold-muted: #A88743;
+            --celestial-gold-champagne: #8D7138;
+            --celestial-gold-neon: #FFD34E;
+            --celestial-gold-glow: #F4C95D;
         }
 
-        /* Tactile Ribbed Laid Paper Texture with Fibre Grain */
+        /* Atmospheric Gothic Celestial Backdrop (Diffused Moonlit Mist + Brushed Obsidian Grain) */
+        body {
+            background-color: #08090B;
+            background-image:
+                radial-gradient(ellipse 80% 45% at 50% 0%, rgba(184, 187, 192, 0.085) 0%, rgba(20, 21, 24, 0.25) 45%, transparent 75%),
+                radial-gradient(ellipse 65% 40% at 15% 42%, rgba(224, 226, 229, 0.04) 0%, transparent 65%),
+                radial-gradient(ellipse 60% 40% at 88% 68%, rgba(168, 135, 67, 0.035) 0%, transparent 62%),
+                repeating-linear-gradient(0deg, rgba(224, 226, 229, 0.012) 0px, rgba(224, 226, 229, 0.012) 1px, transparent 1px, transparent 4px);
+            background-attachment: fixed;
+            color: #E0E2E5;
+        }
+
+        /* Brushed-Silver & Obsidian Metallic Surface (Reskinned .ribbed-paper) */
         .ribbed-paper {
-            background-color: #f4f1ea;
-            background-image: 
-                /* Subtle vertical chain lines (every 28px) */
-                 repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 1px, transparent 1px, transparent 28px),
-                /* Fine horizontal laid paper ribs */
-                repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 3px),
-                /* Vertical micro-rib */
-                linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px),
-                /* Warm vignette aged shading */
-                radial-gradient(ellipse at center, rgba(255,255,255,0.5) 0%, rgba(214,204,178,0.35) 100%);
-            background-size: 28px 100%, 100% 3px, 6px 100%, 100% 100%;
-            box-shadow: 
-                0 1px 2px rgba(0,0,0,0.18),
-                0 12px 28px -6px rgba(0,0,0,0.55),
-                inset 0 0 0 1px rgba(255,255,255,0.6),
-                inset 0 -3px 8px rgba(180,165,135,0.25);
+            background-color: #141518;
+            background-image:
+                /* Subtle brushed-silver horizontal sheen */
+                repeating-linear-gradient(0deg, rgba(224, 226, 229, 0.022) 0px, rgba(224, 226, 229, 0.022) 1px, transparent 1px, transparent 3px),
+                /* Delicate vertical silver hairlines */
+                repeating-linear-gradient(90deg, rgba(184, 187, 192, 0.035) 0px, rgba(184, 187, 192, 0.035) 1px, transparent 1px, transparent 36px),
+                /* Moonlit top-down metallic gradient */
+                linear-gradient(155deg, rgba(224, 226, 229, 0.075) 0%, rgba(34, 36, 40, 0.35) 38%, rgba(8, 9, 11, 0.55) 100%);
+            background-size: 100% 3px, 36px 100%, 100% 100%;
+            border: 1px solid rgba(184, 187, 192, 0.18);
+            box-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.55),
+                0 18px 40px -10px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 rgba(224, 226, 229, 0.14),
+                inset 0 -1px 0 rgba(168, 135, 67, 0.12);
         }
         
         .ribbed-paper-dark {
-            background-color: #e5dec9;
-            background-image: 
-                repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 3px),
-                linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
-            background-size: 100% 3px, 5px 100%;
+            background-color: #1B1D22;
+            background-image:
+                repeating-linear-gradient(0deg, rgba(224, 226, 229, 0.025) 0px, rgba(224, 226, 229, 0.025) 1px, transparent 1px, transparent 3px),
+                linear-gradient(135deg, rgba(184, 187, 192, 0.08) 0%, rgba(20, 21, 24, 0.6) 100%);
+            background-size: 100% 3px, 100% 100%;
+            border: 1px solid rgba(184, 187, 192, 0.15);
         }
 
-        /* Stacked Paper Sheet Edges Underneath */
+        /* Primary Luminous Neon Gold Purchase Buttons (Unmistakable High-Contrast CTA) */
+        .btn-gold-primary {
+            background: linear-gradient(135deg, #FFD34E 0%, #F4C95D 52%, #FFD34E 100%);
+            color: #08090B !important;
+            border: 1px solid rgba(255, 232, 150, 0.92);
+            box-shadow:
+                0 0 18px rgba(255, 211, 78, 0.34),
+                0 8px 20px -4px rgba(0, 0, 0, 0.78),
+                inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, transform 0.18s ease;
+        }
+        .btn-gold-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.38) 50%, transparent 78%);
+            transform: translateX(-125%);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .btn-gold-primary:hover {
+            background: linear-gradient(135deg, #B59145 0%, #8D7138 52%, #A88743 100%);
+            color: #08090B !important;
+            border-color: #FFD34E;
+            box-shadow:
+                0 0 24px rgba(244, 201, 93, 0.45),
+                0 10px 24px -4px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 rgba(255, 235, 165, 0.45);
+        }
+        .btn-gold-primary:hover::after {
+            transform: translateX(125%);
+        }
+        .btn-gold-primary:focus-visible {
+            outline: 2px solid #FFD34E;
+            outline-offset: 3px;
+        }
+
+        /* Secondary Silver-Bordered Charcoal Buttons */
+        .btn-silver-secondary {
+            background: rgba(20, 21, 24, 0.82);
+            color: #E0E2E5;
+            border: 1px solid rgba(184, 187, 192, 0.32);
+            box-shadow: inset 0 1px 0 rgba(224, 226, 229, 0.08);
+            transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .btn-silver-secondary:hover {
+            background: rgba(34, 36, 40, 0.92);
+            border-color: #A88743;
+            color: #FFD34E;
+            box-shadow: 0 0 14px rgba(168, 135, 67, 0.22);
+        }
+        .btn-silver-secondary:focus-visible {
+            outline: 2px solid #FFD34E;
+            outline-offset: 2px;
+        }
+
+        /* Gothic Navigation Link Hover Indicator */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #FFD34E, transparent);
+            transform: scaleX(0);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-link:hover::after,
+        .nav-link:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        /* Stacked Metallic Slate Plates Underneath */
         .paper-stack {
             position: relative;
         }
@@ -89,31 +201,38 @@
             content: '';
             position: absolute;
             inset: 0;
-            background-color: #e5dec9;
+            background-color: #101215;
+            border: 1px solid rgba(184, 187, 192, 0.12);
             z-index: -1;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
         }
         .paper-stack::before {
-            transform: translate(4px, 4px) rotate(0.6deg);
+            transform: translate(4px, 4px) rotate(0.5deg);
         }
         .paper-stack::after {
-            background-color: #d8ceb4;
-            transform: translate(-3px, 7px) rotate(-0.8deg);
+            background-color: #0C0D10;
+            border-color: rgba(168, 135, 67, 0.14);
+            transform: translate(-3px, 7px) rotate(-0.7deg);
         }
         .paper-stack:hover::before {
-            transform: translate(7px, 7px) rotate(1.4deg);
+            transform: translate(6px, 6px) rotate(1.1deg);
+            border-color: rgba(184, 187, 192, 0.26);
         }
         .paper-stack:hover::after {
-            transform: translate(-6px, 11px) rotate(-1.6deg);
+            transform: translate(-5px, 10px) rotate(-1.3deg);
+            border-color: rgba(168, 135, 67, 0.28);
         }
 
-        /* Realistic Page Card Physics (GPU layer promoted only while hovering to eliminate scroll lag) */
+        /* Realistic Gallery Card Physics (GPU layer promoted only while hovering to eliminate scroll lag) */
         .paper-card {
             position: relative;
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
             overflow: hidden;
             contain: layout style;
+        }
+        .paper-card:hover {
+            border-color: rgba(184, 187, 192, 0.36);
         }
         .paper-card.is-hovering {
             will-change: transform;
@@ -121,11 +240,11 @@
             transition-delay: 0ms !important;
         }
 
-        /* Dynamic light sheen across paper surface */
+        /* Dynamic Moonlit Silver Sheen across Metallic Card Surface */
         .paper-card .paper-sheen {
             position: absolute;
             inset: 0;
-            background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.42), transparent 55%);
+            background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(224, 226, 229, 0.11), rgba(244, 201, 93, 0.04) 34%, transparent 58%);
             opacity: 0;
             transition: opacity 0.25s ease;
             pointer-events: none;
@@ -135,15 +254,15 @@
             opacity: 1;
         }
 
-        /* Subtle Bottom-Right Corner Fold Accent */
+        /* Subtle Bottom-Right Silver-Steel Corner Fold Accent */
         .paper-corner-curl {
             position: absolute;
             bottom: 0;
             right: 0;
             width: 0px;
             height: 0px;
-            background: linear-gradient(135deg, #d8ceb4 0%, #f4f1ea 48%, #c9bda0 50%, #1a1a1a 52%, #121212 100%);
-            box-shadow: -3px -3px 8px rgba(0,0,0,0.22);
+            background: linear-gradient(135deg, #2b2e35 0%, #B8BBC0 48%, #77797D 50%, #141518 52%, #08090B 100%);
+            box-shadow: -3px -3px 10px rgba(0, 0, 0, 0.55);
             transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: 20;
             pointer-events: none;
@@ -153,7 +272,7 @@
             height: 22px;
         }
 
-        /* 3D Paper Unfold / Scroll Unroll Reveal Animations */
+        /* 3D Unfold / Scroll Unroll Reveal Animations */
         .paper-unfold {
             opacity: 0;
             transform-origin: top center;
@@ -167,19 +286,19 @@
             transform: none;
         }
 
-        /* Scroll Velocity Paper Flutter */
+        /* Scroll Velocity Flutter */
         .paper-velocity-react {
             transition: transform 0.15s ease-out;
             transform: perspective(1000px) rotateX(calc(var(--scroll-vel, 0) * 1deg)) SkewY(calc(var(--scroll-vel, 0) * 0.25deg));
         }
 
-        /* Unrolling Parchment Scroll Container */
+        /* Gothic Wrought-Silver & Antique Gold Scroll Rod */
         .parchment-roller {
             height: 14px;
-            background: linear-gradient(180deg, #3a2e21 0%, #1f1812 50%, #0d0a07 100%);
-            border-top: 1px solid rgba(197, 160, 89, 0.45);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.7);
+            background: linear-gradient(180deg, #2d3037 0%, #16181c 52%, #08090B 100%);
+            border-top: 1px solid rgba(184, 187, 192, 0.42);
+            border-bottom: 1px solid rgba(168, 135, 67, 0.28);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.82);
             position: relative;
         }
         .parchment-roller::before,
@@ -189,12 +308,20 @@
             top: -3px;
             width: 14px;
             height: 18px;
-            background: linear-gradient(180deg, #e5c67b 0%, #c5a059 50%, #7d6029 100%);
+            background: linear-gradient(180deg, #F4C95D 0%, #A88743 50%, #5c4923 100%);
             border-radius: 2px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
         }
         .parchment-roller::before { left: -8px; }
         .parchment-roller::after { right: -8px; }
+
+        /* Ethereal Feather & Celestial Wing Silhouette Clip Paths */
+        .clip-feather {
+            clip-path: polygon(50% 0%, 66% 18%, 74% 48%, 62% 82%, 50% 100%, 38% 82%, 26% 48%, 34% 18%);
+        }
+        .clip-wing-shard {
+            clip-path: polygon(0% 18%, 62% 0%, 100% 34%, 72% 66%, 18% 100%, 34% 58%);
+        }
 
         /* Triangular clip paths */
         .clip-triangle {
@@ -206,10 +333,10 @@
         }
 
         .clip-card-badge {
-            clip-path: polygon(0 0, 100% 0%, 80% 100%, 0% 100%);
+            clip-path: polygon(0 0, 100% 0%, 84% 100%, 0% 100%);
         }
 
-        /* Realistic 3D Floating Paper Flutter */
+        /* Realistic 3D Floating Feather / Silver Mist Flutter */
         @keyframes paperFlutter {
             0% { transform: perspective(800px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
             25% { transform: perspective(800px) translate3d(8px, -14px, 20px) rotateX(14deg) rotateY(-12deg) rotateZ(4deg); }
@@ -455,146 +582,146 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0d0d0d;
+            background: #08090B;
         }
         ::-webkit-scrollbar-thumb {
-            background: #c5a059;
+            background: linear-gradient(180deg, #B8BBC0 0%, #A88743 100%);
             border-radius: 2px;
         }
     </style>
 </head>
-<body class="bg-charcoal text-paper font-sans antialiased selection:bg-paper selection:text-charcoal overflow-x-hidden">
+<body class="bg-obsidian text-moonlitSilver font-sans antialiased selection:bg-neonGold selection:text-obsidian overflow-x-hidden">
 
-    <!-- Right-side Vertical Parchment Scroll Progress Indicator -->
-    <div class="fixed right-3 top-1/2 -translate-y-1/2 h-36 w-1 bg-paper/10 z-40 hidden lg:block overflow-hidden rounded-full">
-        <div id="scroll-ribbon" class="w-full h-full bg-accentGold scale-y-0"></div>
+    <!-- Right-side Vertical Metallic Scroll Progress Indicator -->
+    <div class="fixed right-3 top-1/2 -translate-y-1/2 h-36 w-1 bg-antiqueSilver/15 z-40 hidden lg:block overflow-hidden rounded-full">
+        <div id="scroll-ribbon" class="w-full h-full bg-gradient-to-b from-moonlitSilver via-mutedGold to-neonGold scale-y-0"></div>
     </div>
 
-    <!-- Floating 3D Paper Shards Background Decoration (Parallax + Flutter) -->
-    <div id="parallax-shards" class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-25">
+    <!-- Floating Ethereal Silver Feather & Wing Shards Background Decoration (Parallax + Flutter) -->
+    <div id="parallax-shards" class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.14]">
         <div data-speed="0.18" class="parallax-shard absolute top-16 left-12">
-            <div class="w-24 h-24 ribbed-paper rounded-sm blur-[0.5px] floating-paper-leaf shadow-2xl"></div>
+            <div class="w-24 h-36 bg-gradient-to-b from-moonlitSilver/30 via-antiqueSilver/10 to-transparent clip-feather blur-[0.6px] floating-paper-leaf"></div>
         </div>
         <div data-speed="-0.25" class="parallax-shard absolute bottom-24 right-14">
-            <div class="w-32 h-32 ribbed-paper-dark clip-triangle floating-paper-leaf-delayed shadow-2xl"></div>
+            <div class="w-36 h-28 bg-gradient-to-tr from-antiqueSilver/25 via-graphite/40 to-transparent clip-wing-shard floating-paper-leaf-delayed"></div>
         </div>
         <div data-speed="0.32" class="parallax-shard absolute top-1/2 right-1/4">
-            <div class="w-16 h-16 ribbed-paper clip-triangle opacity-50 floating-paper-leaf"></div>
+            <div class="w-16 h-24 bg-gradient-to-b from-moonlitSilver/20 to-transparent clip-feather opacity-60 floating-paper-leaf"></div>
         </div>
         <div data-speed="-0.15" class="parallax-shard absolute top-2/3 left-1/5">
-            <div class="w-20 h-12 ribbed-paper-dark clip-triangle-hero opacity-35 floating-paper-leaf-delayed"></div>
+            <div class="w-24 h-16 bg-gradient-to-br from-mutedGold/20 via-antiqueSilver/15 to-transparent clip-wing-shard opacity-45 floating-paper-leaf-delayed"></div>
         </div>
     </div>
 
-    <!-- Notification Toast (Paper Slip Unfold) -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 rotate-2 opacity-0 pointer-events-none transition-all duration-500 cubic-bezier(0.22,1,0.36,1) ribbed-paper text-charcoal px-6 py-4 shadow-2xl border-l-4 border-accentGold flex items-center space-x-4">
-        <div class="w-9 h-9 rounded-full bg-charcoal text-accentGold flex items-center justify-center shrink-0 shadow">
+    <!-- Notification Toast (Brushed Silver & Obsidian Slip) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 rotate-2 opacity-0 pointer-events-none transition-all duration-500 cubic-bezier(0.22,1,0.36,1) ribbed-paper text-etherealWhite px-6 py-4 shadow-2xl border-l-4 border-neonGold flex items-center space-x-4">
+        <div class="w-9 h-9 rounded-full bg-obsidian border border-mutedGold/50 text-neonGold flex items-center justify-center shrink-0 shadow">
             <i class="fa-solid fa-feather-pointed text-sm"></i>
         </div>
         <div>
-            <p class="font-cinzel font-bold text-sm tracking-wider" id="toast-title">Inscribed on Slip</p>
-            <p class="text-xs text-charcoal/80" id="toast-desc">Item successfully placed on your parchment slip.</p>
+            <p class="font-cinzel font-bold text-sm tracking-wider text-etherealWhite" id="toast-title">Inscribed on Slip</p>
+            <p class="text-xs text-antiqueSilver" id="toast-desc">Item successfully placed on your parchment slip.</p>
         </div>
     </div>
 
     <!-- Cart Drawer Overlay -->
-    <div id="cart-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-500"></div>
+    <div id="cart-overlay" class="fixed inset-0 bg-obsidian/85 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-500"></div>
 
-    <!-- Cart Drawer (3D Folded Paper Slip Style) -->
-    <div id="cart-drawer" data-lenis-prevent class="drawer-closed fixed top-0 right-0 h-full w-full max-w-md ribbed-paper text-charcoal z-50 shadow-2xl flex flex-col border-l-2 border-paperEdge">
-        <!-- Decorative Sawtooth / Torn Paper Top Edge -->
-        <div class="p-6 border-b border-charcoal/15 flex items-center justify-between bg-paperDark/60 relative">
+    <!-- Cart Drawer (3D Folded Brushed-Silver Obsidian Slip) -->
+    <div id="cart-drawer" data-lenis-prevent class="drawer-closed fixed top-0 right-0 h-full w-full max-w-md ribbed-paper text-moonlitSilver z-50 shadow-2xl flex flex-col border-l border-antiqueSilver/25">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-antiqueSilver/15 flex items-center justify-between bg-obsidian/70 relative">
             <div class="flex items-center space-x-3">
-                <i class="fa-solid fa-scroll text-xl text-charcoal"></i>
+                <i class="fa-solid fa-scroll text-xl text-mutedGold"></i>
                 <div>
-                    <h3 class="font-cinzel text-xl font-bold tracking-widest leading-none">ORDER PARCHMENT</h3>
-                    <span class="text-[10px] font-cinzel tracking-[0.2em] text-charcoal/60 uppercase">Atelier Allocation Slip</span>
+                    <h3 class="font-cinzel text-xl font-bold tracking-widest leading-none text-etherealWhite">ORDER PARCHMENT</h3>
+                    <span class="text-[10px] font-cinzel tracking-[0.2em] text-ashGrey uppercase">Atelier Allocation Slip</span>
                 </div>
             </div>
             <div class="flex items-center space-x-2">
-                <button id="crumple-toggle-btn" onclick="toggleCrumpleEffect()" title="Experimental Test: Toggle 3D Paper Crumple on item removal" class="px-2.5 py-1 text-[10px] font-cinzel font-bold tracking-wider bg-charcoal text-accentGold border border-charcoal/20 hover:opacity-85 transition-all">
+                <button id="crumple-toggle-btn" onclick="toggleCrumpleEffect()" title="Experimental Test: Toggle 3D Paper Crumple on item removal" class="px-2.5 py-1 text-[10px] font-cinzel font-bold tracking-wider bg-graphite text-goldenGlow border border-antiqueSilver/25 hover:border-mutedGold transition-all">
                     CRUMPLE: ON
                 </button>
-                <button id="close-cart" class="w-10 h-10 rounded-full hover:bg-charcoal/10 flex items-center justify-center transition-colors">
+                <button id="close-cart" class="w-10 h-10 rounded-full hover:bg-graphite text-antiqueSilver hover:text-neonGold flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
         </div>
 
         <!-- Cart Items Container -->
-        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-charcoal/10">
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-antiqueSilver/12">
             <!-- Dynamically populated -->
         </div>
 
         <!-- Wax Seal Stamp Feedback inside Drawer -->
-        <div id="wax-seal-badge" class="hidden py-4 px-6 bg-paperDark/90 border-t border-charcoal/15 flex items-center justify-center space-x-3">
-            <div class="w-10 h-10 rounded-full bg-waxRed text-paper flex items-center justify-center font-cinzel font-bold text-xs shadow-lg border-2 border-accentGold/60 stamp-animate">
+        <div id="wax-seal-badge" class="hidden py-4 px-6 bg-obsidian/90 border-t border-antiqueSilver/15 flex items-center justify-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-obsidian text-etherealWhite flex items-center justify-center font-cinzel font-bold text-xs shadow-lg border-2 border-neonGold/80 stamp-animate">
                 <img src="vatsom_logo.png" alt="V" class="w-6 h-4 object-contain">
             </div>
-            <span class="font-cinzel text-xs font-bold tracking-widest text-waxRed uppercase">Wax Sealed &amp; Recorded</span>
+            <span class="font-cinzel text-xs font-bold tracking-widest text-goldenGlow uppercase">Wax Sealed &amp; Recorded</span>
         </div>
 
         <!-- Cart Footer -->
-        <div class="p-6 border-t border-charcoal/20 bg-paperDark/70">
+        <div class="p-6 border-t border-antiqueSilver/20 bg-obsidian/80">
             <div class="space-y-2 mb-4">
-                <div class="flex justify-between text-sm text-charcoal/70">
+                <div class="flex justify-between text-sm text-antiqueSilver">
                     <span>Subtotal</span>
-                    <span id="cart-subtotal">$0.00</span>
+                    <span id="cart-subtotal" class="text-moonlitSilver">$0.00</span>
                 </div>
-                <div class="flex justify-between text-sm text-charcoal/70">
+                <div class="flex justify-between text-sm text-antiqueSilver">
                     <span>Ribbed Parchment Wrap &amp; Wax Seal</span>
-                    <span class="font-serif italic text-charcoal">Complimentary</span>
+                    <span class="font-gothic italic text-mutedGold text-base">Complimentary</span>
                 </div>
-                <div class="flex justify-between font-cinzel font-bold text-lg text-charcoal pt-3 border-t border-charcoal/20">
+                <div class="flex justify-between font-cinzel font-bold text-lg text-etherealWhite pt-3 border-t border-antiqueSilver/20">
                     <span>Total Investment</span>
-                    <span id="cart-total">$0.00</span>
+                    <span id="cart-total" class="text-goldenGlow">$0.00</span>
                 </div>
             </div>
-            <button onclick="checkout()" class="w-full bg-charcoal text-paper py-4 font-cinzel font-semibold tracking-widest hover:bg-neutral-800 active:scale-[0.99] transition-all flex items-center justify-center space-x-3 shadow-lg group">
+            <button onclick="checkout()" class="btn-gold-primary w-full py-4 font-cinzel text-xs tracking-widest active:scale-[0.99] flex items-center justify-center space-x-3 group">
                 <span>SEAL &amp; DISPATCH ORDER</span>
-                <i class="fa-solid fa-stamp text-accentGold group-hover:rotate-12 transition-transform"></i>
+                <i class="fa-solid fa-stamp text-obsidian group-hover:rotate-12 transition-transform"></i>
             </button>
         </div>
     </div>
 
-    <!-- Product Detail Pop-Up Modal (Parchment Folio Style) -->
+    <!-- Product Detail Pop-Up Modal (Gothic Celestial Metallic Folio) -->
     <div id="product-modal" data-lenis-prevent class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300">
         <!-- Backdrop (Click anywhere outside to close) -->
-        <div id="product-modal-backdrop" onclick="closeProductModal()" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div id="product-modal-backdrop" onclick="closeProductModal()" class="absolute inset-0 bg-obsidian/85 backdrop-blur-md"></div>
 
         <!-- Modal Box -->
-        <div id="product-modal-box" class="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto ribbed-paper text-charcoal shadow-2xl border border-paperEdge transform scale-95 translate-y-4 transition-all duration-300">
+        <div id="product-modal-box" class="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto ribbed-paper text-moonlitSilver shadow-2xl border border-antiqueSilver/25 transform scale-95 translate-y-4 transition-all duration-300">
             <!-- Top-Right Close Cross Button -->
-            <button onclick="closeProductModal()" aria-label="Close product details" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-charcoal text-paper hover:bg-neutral-800 hover:text-accentGold flex items-center justify-center transition-colors shadow-lg">
+            <button onclick="closeProductModal()" aria-label="Close product details" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-obsidian/90 border border-antiqueSilver/30 text-moonlitSilver hover:border-neonGold hover:text-neonGold flex items-center justify-center transition-colors shadow-lg">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
             <div class="grid grid-cols-1 lg:grid-cols-12">
-                <!-- Left Column: Product Image Gallery Frame (Ready for Photography) -->
-                <div class="lg:col-span-5 bg-charcoal text-paper p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-charcoal/20">
-                    <!-- Subtle Origami V Watermark -->
+                <!-- Left Column: Product Image Gallery Frame (Clean Gallery Presentation) -->
+                <div class="lg:col-span-5 bg-obsidian text-moonlitSilver p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-antiqueSilver/15">
+                    <!-- Subtle Winged V Watermark -->
                     <img src="vatsom_logo.png" alt="" aria-hidden="true" class="absolute -bottom-10 -left-10 w-64 opacity-[0.04] pointer-events-none select-none">
 
                     <div class="flex items-center justify-between z-10 mb-4">
-                        <span id="modal-badge" class="px-3 py-1 bg-accentGold text-charcoal font-cinzel text-[10px] font-bold tracking-widest uppercase">Bestseller</span>
-                        <span id="modal-folio-code" class="font-cinzel text-[10px] tracking-[0.25em] text-paper/50 uppercase">FOLIO NO. 01</span>
+                        <span id="modal-badge" class="px-3 py-1 bg-graphite border border-mutedGold/50 text-goldenGlow font-cinzel text-[10px] font-bold tracking-widest uppercase">Bestseller</span>
+                        <span id="modal-folio-code" class="font-cinzel text-[10px] tracking-[0.25em] text-ashGrey uppercase">FOLIO NO. 01</span>
                     </div>
 
                     <!-- Primary 3-Image Slider Stage -->
-                    <div id="modal-image-stage" class="relative my-auto flex flex-col items-center justify-center min-h-[290px] border border-paper/10 bg-neutral-950/80 overflow-hidden select-none group">
+                    <div id="modal-image-stage" class="relative my-auto flex flex-col items-center justify-center min-h-[290px] border border-antiqueSilver/15 bg-obsidian overflow-hidden select-none group">
                         <!-- Corner Frame Accents -->
-                        <div class="absolute top-2 left-2 w-3 h-3 border-t border-l border-accentGold/60 z-20 pointer-events-none"></div>
-                        <div class="absolute top-2 right-2 w-3 h-3 border-t border-r border-accentGold/60 z-20 pointer-events-none"></div>
-                        <div class="absolute bottom-2 left-2 w-3 h-3 border-b border-l border-accentGold/60 z-20 pointer-events-none"></div>
-                        <div class="absolute bottom-2 right-2 w-3 h-3 border-b border-r border-accentGold/60 z-20 pointer-events-none"></div>
+                        <div class="absolute top-2 left-2 w-3 h-3 border-t border-l border-antiqueSilver/50 z-20 pointer-events-none"></div>
+                        <div class="absolute top-2 right-2 w-3 h-3 border-t border-r border-antiqueSilver/50 z-20 pointer-events-none"></div>
+                        <div class="absolute bottom-2 left-2 w-3 h-3 border-b border-l border-antiqueSilver/50 z-20 pointer-events-none"></div>
+                        <div class="absolute bottom-2 right-2 w-3 h-3 border-b border-r border-antiqueSilver/50 z-20 pointer-events-none"></div>
 
                         <!-- Elegant Left < Arrow -->
-                        <button type="button" onclick="stepModalPlate(-1)" aria-label="Previous image" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/70 hover:bg-charcoal border border-accentGold/35 hover:border-accentGold text-paper hover:text-accentGold flex items-center justify-center transition-all shadow-lg active:scale-95">
+                        <button type="button" onclick="stepModalPlate(-1)" aria-label="Previous image" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-obsidian/80 hover:bg-graphite border border-antiqueSilver/35 hover:border-neonGold text-moonlitSilver hover:text-neonGold flex items-center justify-center transition-all shadow-lg active:scale-95">
                             <i class="fa-solid fa-chevron-left text-[11px]"></i>
                         </button>
 
                         <!-- Elegant Right > Arrow -->
-                        <button type="button" onclick="stepModalPlate(1)" aria-label="Next image" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/70 hover:bg-charcoal border border-accentGold/35 hover:border-accentGold text-paper hover:text-accentGold flex items-center justify-center transition-all shadow-lg active:scale-95">
+                        <button type="button" onclick="stepModalPlate(1)" aria-label="Next image" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-obsidian/80 hover:bg-graphite border border-antiqueSilver/35 hover:border-neonGold text-moonlitSilver hover:text-neonGold flex items-center justify-center transition-all shadow-lg active:scale-95">
                             <i class="fa-solid fa-chevron-right text-[11px]"></i>
                         </button>
 
@@ -606,80 +733,80 @@
 
                     <!-- Minimalist Black / Golden Dots & Elegant < > Arrows -->
                     <div class="mt-5 z-10 flex items-center justify-center space-x-4">
-                        <button type="button" onclick="stepModalPlate(-1)" aria-label="Previous slide" class="text-paper/55 hover:text-accentGold transition-colors px-1.5 py-1 font-cinzel text-xs">
+                        <button type="button" onclick="stepModalPlate(-1)" aria-label="Previous slide" class="text-antiqueSilver/65 hover:text-neonGold transition-colors px-1.5 py-1 font-cinzel text-xs">
                             &lt;
                         </button>
                         <div class="flex items-center justify-center space-x-3" id="modal-gallery-thumbs">
-                            <button type="button" onclick="switchModalPlate(0)" data-plate="0" aria-label="Image 1" class="modal-plate-btn w-2.5 h-2.5 rounded-full bg-accentGold border border-accentGold scale-125 shadow-[0_0_8px_rgba(197,160,89,0.75)] transition-all duration-300"></button>
-                            <button type="button" onclick="switchModalPlate(1)" data-plate="1" aria-label="Image 2" class="modal-plate-btn w-2.5 h-2.5 rounded-full bg-black border border-paper/35 hover:border-accentGold transition-all duration-300"></button>
-                            <button type="button" onclick="switchModalPlate(2)" data-plate="2" aria-label="Image 3" class="modal-plate-btn w-2.5 h-2.5 rounded-full bg-black border border-paper/35 hover:border-accentGold transition-all duration-300"></button>
+                            <button type="button" onclick="switchModalPlate(0)" data-plate="0" aria-label="Image 1" class="modal-plate-btn w-2.5 h-2.5 rounded-full bg-neonGold border border-neonGold scale-125 shadow-[0_0_10px_rgba(255,211,78,0.85)] transition-all duration-300"></button>
+                            <button type="button" onclick="switchModalPlate(1)" data-plate="1" aria-label="Image 2" class="modal-plate-btn w-2.5 h-2.5 rounded-full bg-obsidian border border-antiqueSilver/40 hover:border-neonGold transition-all duration-300"></button>
+                            <button type="button" onclick="switchModalPlate(2)" data-plate="2" aria-label="Image 3" class="modal-plate-btn w-2.5 h-2.5 rounded-full bg-obsidian border border-antiqueSilver/40 hover:border-neonGold transition-all duration-300"></button>
                         </div>
-                        <button type="button" onclick="stepModalPlate(1)" aria-label="Next slide" class="text-paper/55 hover:text-accentGold transition-colors px-1.5 py-1 font-cinzel text-xs">
+                        <button type="button" onclick="stepModalPlate(1)" aria-label="Next slide" class="text-antiqueSilver/65 hover:text-neonGold transition-colors px-1.5 py-1 font-cinzel text-xs">
                             &gt;
                         </button>
                     </div>
                 </div>
 
                 <!-- Right Column: Product Dossier & Add to Cart Section -->
-                <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+                <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between bg-celestialCharcoal/90">
                     <div>
-                        <span id="modal-category" class="text-xs uppercase font-cinzel text-accentGold font-bold tracking-[0.25em] block mb-2">Extrait de Parfum &bull; 36% Concentration</span>
-                        <h2 id="modal-title" class="font-cinzel text-2xl sm:text-3xl font-bold text-charcoal leading-tight mb-3 pr-8">Mayfair Reserve Extrait</h2>
-                        <div id="modal-notes" class="text-xs font-serif italic text-charcoal/80 mb-5 tracking-wide border-l-2 border-accentGold pl-3 py-0.5">
+                        <span id="modal-category" class="text-xs uppercase font-cinzel text-mutedGold font-bold tracking-[0.25em] block mb-2">Extrait de Parfum &bull; 36% Concentration</span>
+                        <h2 id="modal-title" class="font-cinzel text-2xl sm:text-3xl font-bold text-etherealWhite leading-tight mb-3 pr-8">Mayfair Reserve Extrait</h2>
+                        <div id="modal-notes" class="text-sm font-gothic italic text-antiqueSilver mb-5 tracking-wide border-l-2 border-mutedGold pl-3 py-0.5">
                             Aged Speyside Single Malt | English Bridle Leather, Smoked Cedar &amp; Ambergris
                         </div>
 
-                        <div class="text-[10px] font-cinzel font-bold tracking-[0.22em] uppercase text-charcoal/55 mb-1.5">Heritage &amp; Olfactory Chronicle</div>
-                        <p id="modal-description" class="text-sm text-charcoal/85 leading-relaxed mb-6">
+                        <div class="text-[10px] font-cinzel font-bold tracking-[0.22em] uppercase text-ashGrey mb-1.5">Heritage &amp; Olfactory Chronicle</div>
+                        <p id="modal-description" class="text-sm text-moonlitSilver/85 leading-relaxed mb-6">
                             Composed in homage to the wood-panelled private clubs of St. James’s and Mayfair, macerated for 120 days in seasoned oak casks.
                         </p>
 
                         <!-- Sartorial Perfumery Specifications Grid -->
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 bg-paperDark/65 border border-charcoal/15 mb-6">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 bg-graphite/75 border border-antiqueSilver/15 mb-6">
                             <div>
-                                <span class="text-[10px] font-cinzel tracking-widest text-charcoal/55 uppercase block">Atelier &amp; Heritage</span>
-                                <span id="modal-origin" class="text-xs font-cinzel font-bold text-charcoal">Mayfair, London</span>
+                                <span class="text-[10px] font-cinzel tracking-widest text-ashGrey uppercase block">Atelier &amp; Heritage</span>
+                                <span id="modal-origin" class="text-xs font-cinzel font-bold text-etherealWhite">Mayfair, London</span>
                             </div>
                             <div>
-                                <span class="text-[10px] font-cinzel tracking-widest text-charcoal/55 uppercase block">Maceration</span>
-                                <span id="modal-extraction" class="text-xs font-cinzel font-bold text-charcoal">36% Extrait (120 Days)</span>
+                                <span class="text-[10px] font-cinzel tracking-widest text-ashGrey uppercase block">Maceration</span>
+                                <span id="modal-extraction" class="text-xs font-cinzel font-bold text-etherealWhite">36% Extrait (120 Days)</span>
                             </div>
                             <div class="col-span-2 sm:col-span-1">
-                                <span class="text-[10px] font-cinzel tracking-widest text-charcoal/55 uppercase block">Flacon Volume</span>
-                                <span id="modal-volume-spec" class="text-xs font-cinzel font-bold text-charcoal">100ml Obsidian Crystal</span>
+                                <span class="text-[10px] font-cinzel tracking-widest text-ashGrey uppercase block">Flacon Volume</span>
+                                <span id="modal-volume-spec" class="text-xs font-cinzel font-bold text-etherealWhite">100ml Obsidian Crystal</span>
                             </div>
                         </div>
 
                         <!-- Ritual / Wearing Note -->
                         <div class="mb-6">
-                            <h4 class="font-cinzel text-xs font-bold tracking-widest uppercase text-charcoal mb-1">Gentleman's Wearing Ritual</h4>
-                            <p id="modal-ritual" class="text-xs text-charcoal/75 leading-relaxed font-serif italic">
+                            <h4 class="font-cinzel text-xs font-bold tracking-widest uppercase text-mutedGold mb-1">Gentleman's Wearing Ritual</h4>
+                            <p id="modal-ritual" class="text-sm text-antiqueSilver leading-relaxed font-gothic italic">
                                 Mist twice onto the collar bone and inside the lapel of a bespoke wool overcoat thirty minutes before evening engagements.
                             </p>
                         </div>
                     </div>
 
                     <!-- Add to Cart Section -->
-                    <div class="pt-6 border-t border-charcoal/15">
+                    <div class="pt-6 border-t border-antiqueSilver/15">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <span class="text-[10px] font-cinzel tracking-widest text-charcoal/60 uppercase block">Allocation Investment</span>
+                                <span class="text-[10px] font-cinzel tracking-widest text-ashGrey uppercase block">Allocation Investment</span>
                                 <div class="flex items-baseline space-x-2">
-                                    <span id="modal-price" class="font-cinzel font-bold text-3xl text-charcoal">$68.00</span>
-                                    <span id="modal-unit-note" class="text-xs text-charcoal/60 font-serif italic">/ 250ml vessel</span>
+                                    <span id="modal-price" class="font-cinzel font-bold text-3xl text-etherealWhite">$68.00</span>
+                                    <span id="modal-unit-note" class="text-xs text-antiqueSilver font-gothic italic">/ 250ml vessel</span>
                                 </div>
                             </div>
 
-                            <!-- Quantity Selector & Add to Cart Button -->
+                            <!-- Quantity Selector & Luminous Gold Add to Cart Button -->
                             <div class="flex items-center space-x-3">
-                                <div class="flex items-center border border-charcoal/30 bg-paperDark shadow-inner h-12">
-                                    <button type="button" onclick="adjustModalQty(-1)" class="w-10 h-full text-sm font-bold hover:bg-charcoal/10 transition-colors">-</button>
+                                <div class="flex items-center border border-antiqueSilver/30 bg-graphite text-etherealWhite shadow-inner h-12">
+                                    <button type="button" onclick="adjustModalQty(-1)" class="w-10 h-full text-sm font-bold hover:bg-obsidian/60 hover:text-neonGold transition-colors">-</button>
                                     <span id="modal-qty" class="w-10 text-center font-cinzel font-bold text-sm">1</span>
-                                    <button type="button" onclick="adjustModalQty(1)" class="w-10 h-full text-sm font-bold hover:bg-charcoal/10 transition-colors">+</button>
+                                    <button type="button" onclick="adjustModalQty(1)" class="w-10 h-full text-sm font-bold hover:bg-obsidian/60 hover:text-neonGold transition-colors">+</button>
                                 </div>
 
-                                <button type="button" id="modal-add-btn" onclick="addModalProductToCart()" class="h-12 px-6 bg-charcoal text-paper font-cinzel text-xs font-bold tracking-widest hover:bg-neutral-800 active:scale-95 transition-all flex items-center space-x-2.5 shadow-xl">
-                                    <img src="vatsom_logo.png" alt="" class="w-4 h-3.5 object-contain shrink-0">
+                                <button type="button" id="modal-add-btn" onclick="addModalProductToCart()" class="btn-gold-primary h-12 px-6 font-cinzel text-xs tracking-widest active:scale-95 flex items-center space-x-2.5">
+                                    <img src="vatsom_logo.png" alt="" class="w-4 h-3.5 object-contain shrink-0 brightness-0">
                                     <span>ADD TO CART</span>
                                 </button>
                             </div>
@@ -691,7 +818,7 @@
     </div>
 
     <!-- Navigation Header -->
-    <header class="sticky top-0 z-40 bg-charcoal/85 backdrop-blur-md border-b border-paper/10 transition-all duration-300" id="main-header">
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-antiqueSilver/15 transition-all duration-300" id="main-header">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="#" data-scroll-to="top" class="flex items-center space-x-3.5 group">
                 <div class="origami-logo-wrap w-10 h-8 shrink-0 flex items-center justify-center">
@@ -699,54 +826,54 @@
                     <img src="vatsom_logo.png" alt="" aria-hidden="true" class="origami-flap-left">
                     <img src="vatsom_logo.png" alt="" aria-hidden="true" class="origami-flap-right">
                 </div>
-                <span class="font-cinzel text-2xl font-bold tracking-[0.22em] text-paper leading-none translate-y-[1px]">VATSOM</span>
+                <span class="font-cinzel text-2xl font-bold tracking-[0.24em] text-etherealWhite group-hover:text-goldenGlow transition-colors leading-none translate-y-[1px]">VATSOM</span>
             </a>
             
-            <nav class="hidden md:flex items-center space-x-8 font-sans text-xs tracking-[0.2em]">
-                <a href="#catalogue" class="nav-link text-paper/70 hover:text-accentGold transition-colors uppercase py-2">Catalogue</a>
-                <a href="#alchemy" class="nav-link text-paper/70 hover:text-accentGold transition-colors uppercase py-2">The Alchemy</a>
-                <a href="#philosophy" class="nav-link text-paper/70 hover:text-accentGold transition-colors uppercase py-2">Philosophy</a>
-                <a href="#contact" class="nav-link text-paper/70 hover:text-accentGold transition-colors uppercase py-2">Inquiries</a>
+            <nav class="hidden md:flex items-center space-x-8 font-sans text-xs tracking-[0.22em]">
+                <a href="#catalogue" class="nav-link text-antiqueSilver hover:text-goldenGlow transition-colors uppercase py-2">Catalogue</a>
+                <a href="#alchemy" class="nav-link text-antiqueSilver hover:text-goldenGlow transition-colors uppercase py-2">The Alchemy</a>
+                <a href="#philosophy" class="nav-link text-antiqueSilver hover:text-goldenGlow transition-colors uppercase py-2">Philosophy</a>
+                <a href="#contact" class="nav-link text-antiqueSilver hover:text-goldenGlow transition-colors uppercase py-2">Inquiries</a>
             </nav>
 
             <div class="flex items-center space-x-3">
-                <button id="patron-btn" onclick="openPatronModal('orders')" class="px-3.5 py-2 border border-paper/25 text-paper hover:border-accentGold hover:text-accentGold transition-all flex items-center space-x-2">
+                <button id="patron-btn" onclick="openPatronModal('orders')" class="btn-silver-secondary px-3.5 py-2 flex items-center space-x-2">
                     <i class="fa-regular fa-user text-xs"></i>
                     <span id="patron-btn-label" class="font-cinzel text-xs font-bold tracking-wider hidden sm:inline">PATRON SIGN IN</span>
                 </button>
-                <button id="cart-btn" class="relative px-4 py-2 ribbed-paper text-charcoal hover:bg-paperDark transition-all flex items-center space-x-2.5 shadow-md group">
-                    <i class="fa-solid fa-scroll text-xs text-charcoal group-hover:-rotate-12 transition-transform"></i>
+                <button id="cart-btn" class="relative px-4 py-2 bg-celestialCharcoal border border-antiqueSilver/35 text-etherealWhite hover:border-neonGold hover:text-goldenGlow transition-all flex items-center space-x-2.5 shadow-md group">
+                    <i class="fa-solid fa-scroll text-xs text-antiqueSilver group-hover:text-neonGold group-hover:-rotate-12 transition-all"></i>
                     <span class="font-cinzel text-xs font-bold tracking-wider hidden sm:inline">SLIP</span>
-                    <span id="cart-count" class="bg-charcoal text-accentGold text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    <span id="cart-count" class="bg-neonGold text-obsidian text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(255,211,78,0.55)]">0</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Patron Account, COD Dispatch & Order Tracking Modal (Tactile Parchment Folio) -->
+    <!-- Patron Account, COD Dispatch & Order Tracking Modal (Gothic Celestial Folio) -->
     <div id="patron-modal" data-lenis-prevent class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300">
-        <div onclick="closePatronModal()" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div onclick="closePatronModal()" class="absolute inset-0 bg-obsidian/85 backdrop-blur-md"></div>
 
-        <div id="patron-modal-box" class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto ribbed-paper text-charcoal shadow-2xl border border-paperEdge transform scale-95 translate-y-4 transition-all duration-300">
-            <div class="sticky top-0 z-20 px-6 sm:px-8 py-5 bg-paperDark/90 backdrop-blur-sm border-b border-charcoal/15 flex items-center justify-between">
+        <div id="patron-modal-box" class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto ribbed-paper text-moonlitSilver shadow-2xl border border-antiqueSilver/25 transform scale-95 translate-y-4 transition-all duration-300">
+            <div class="sticky top-0 z-20 px-6 sm:px-8 py-5 bg-obsidian/92 backdrop-blur-sm border-b border-antiqueSilver/15 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                     <img src="vatsom_logo.png" alt="" class="w-6 h-5 object-contain">
                     <div>
-                        <h3 id="patron-modal-heading" class="font-cinzel text-lg sm:text-xl font-bold tracking-widest leading-none">PATRON LEDGER &amp; COD DISPATCH</h3>
-                        <span id="patron-modal-sub" class="text-[10px] font-cinzel tracking-[0.2em] text-charcoal/60 uppercase">Verified Identity &bull; Allocations &bull; Tracking</span>
+                        <h3 id="patron-modal-heading" class="font-cinzel text-lg sm:text-xl font-bold tracking-widest leading-none text-etherealWhite">PATRON LEDGER &amp; COD DISPATCH</h3>
+                        <span id="patron-modal-sub" class="text-[10px] font-cinzel tracking-[0.2em] text-ashGrey uppercase">Verified Identity &bull; Allocations &bull; Tracking</span>
                     </div>
                 </div>
-                <button type="button" onclick="closePatronModal()" aria-label="Close patron modal" class="w-9 h-9 rounded-full bg-charcoal text-paper hover:text-accentGold flex items-center justify-center transition-colors shadow">
+                <button type="button" onclick="closePatronModal()" aria-label="Close patron modal" class="w-9 h-9 rounded-full bg-graphite border border-antiqueSilver/25 text-moonlitSilver hover:border-neonGold hover:text-neonGold flex items-center justify-center transition-colors shadow">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <div class="p-6 sm:p-8 space-y-6">
                 <!-- Google Authentication Section (Shown when signed out) -->
-                <div id="patron-auth-panel" class="p-6 bg-paperDark/60 border border-charcoal/15 text-center space-y-4">
-                    <span class="text-[10px] font-cinzel tracking-[0.25em] uppercase text-accentGold font-bold block">GOOGLE IDENTITY VERIFICATION</span>
-                    <h4 class="font-cinzel text-xl font-bold text-charcoal">Sign In to Seal COD Allocations &amp; Track Dispatches</h4>
-                    <p class="text-xs text-charcoal/75 max-w-md mx-auto leading-relaxed">
+                <div id="patron-auth-panel" class="p-6 bg-graphite/60 border border-antiqueSilver/15 text-center space-y-4">
+                    <span class="text-[10px] font-cinzel tracking-[0.25em] uppercase text-mutedGold font-bold block">GOOGLE IDENTITY VERIFICATION</span>
+                    <h4 class="font-cinzel text-xl font-bold text-etherealWhite">Sign In to Seal COD Allocations &amp; Track Dispatches</h4>
+                    <p class="text-xs text-antiqueSilver max-w-md mx-auto leading-relaxed">
                         VATSOM uses verified Google accounts to protect your personal order ledger, saved Indian delivery addresses, and shipment tracking.
                     </p>
                     <div id="storefront-google-btn" class="flex justify-center min-h-[44px]"></div>
@@ -754,22 +881,22 @@
 
                 <!-- Authenticated Patron Navigation Tabs -->
                 <div id="patron-authenticated-panel" class="hidden space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-charcoal/15">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-antiqueSilver/15">
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="switchPatronTab('checkout')" id="ptab-checkout" class="px-4 py-2 bg-charcoal text-paper font-cinzel text-[11px] font-bold tracking-wider">
+                            <button type="button" onclick="switchPatronTab('checkout')" id="ptab-checkout" class="px-4 py-2 bg-neonGold text-obsidian font-cinzel text-[11px] font-extrabold tracking-wider">
                                 1. COD DISPATCH
                             </button>
-                            <button type="button" onclick="switchPatronTab('orders')" id="ptab-orders" class="px-4 py-2 bg-paperDark text-charcoal font-cinzel text-[11px] font-bold tracking-wider">
+                            <button type="button" onclick="switchPatronTab('orders')" id="ptab-orders" class="px-4 py-2 bg-graphite text-antiqueSilver border border-antiqueSilver/20 hover:border-mutedGold hover:text-etherealWhite font-cinzel text-[11px] font-bold tracking-wider">
                                 2. ORDER HISTORY &amp; TRACKING
                             </button>
-                            <button type="button" onclick="switchPatronTab('addresses')" id="ptab-addresses" class="px-4 py-2 bg-paperDark text-charcoal font-cinzel text-[11px] font-bold tracking-wider">
+                            <button type="button" onclick="switchPatronTab('addresses')" id="ptab-addresses" class="px-4 py-2 bg-graphite text-antiqueSilver border border-antiqueSilver/20 hover:border-mutedGold hover:text-etherealWhite font-cinzel text-[11px] font-bold tracking-wider">
                                 3. SAVED ADDRESSES
                             </button>
-                            <button type="button" onclick="switchPatronTab('preferences')" id="ptab-preferences" class="px-4 py-2 bg-paperDark text-charcoal font-cinzel text-[11px] font-bold tracking-wider">
+                            <button type="button" onclick="switchPatronTab('preferences')" id="ptab-preferences" class="px-4 py-2 bg-graphite text-antiqueSilver border border-antiqueSilver/20 hover:border-mutedGold hover:text-etherealWhite font-cinzel text-[11px] font-bold tracking-wider">
                                 4. RETENTION PREFERENCES
                             </button>
                         </div>
-                        <button type="button" onclick="logoutPatron()" class="text-xs font-cinzel font-bold text-waxRed hover:underline tracking-wider">
+                        <button type="button" onclick="logoutPatron()" class="text-xs font-cinzel font-bold text-antiqueSilver hover:text-neonGold hover:underline tracking-wider">
                             SIGN OUT
                         </button>
                     </div>
@@ -777,80 +904,80 @@
                     <!-- TAB 1: AUTHORITATIVE COD CHECKOUT FORM -->
                     <form id="cod-checkout-form" onsubmit="submitAuthoritativeCodOrder(event)" class="space-y-5">
                         <input type="text" name="_hp" id="cod-hp-field" class="hidden" tabindex="-1" autocomplete="off">
-                        <div class="p-4 bg-paperDark/65 border border-charcoal/15 flex items-center justify-between">
+                        <div class="p-4 bg-graphite/70 border border-antiqueSilver/20 flex items-center justify-between">
                             <div>
-                                <span class="text-[10px] font-cinzel tracking-widest uppercase text-charcoal/60 block">Payment Method</span>
-                                <span class="font-cinzel font-bold text-sm text-charcoal">CASH ON DELIVERY (COD) ONLY</span>
+                                <span class="text-[10px] font-cinzel tracking-widest uppercase text-ashGrey block">Payment Method</span>
+                                <span class="font-cinzel font-bold text-sm text-etherealWhite">CASH ON DELIVERY (COD) ONLY</span>
                             </div>
                             <div class="text-right">
-                                <span class="text-[10px] font-cinzel tracking-widest uppercase text-charcoal/60 block">Estimated Allocation</span>
-                                <span id="cod-modal-total" class="font-cinzel font-bold text-xl text-charcoal">$0.00</span>
+                                <span class="text-[10px] font-cinzel tracking-widest uppercase text-ashGrey block">Estimated Allocation</span>
+                                <span id="cod-modal-total" class="font-cinzel font-bold text-xl text-goldenGlow">$0.00</span>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-charcoal/80 mb-1">Use Saved Address (Optional)</label>
-                            <select id="cod-saved-address-select" onchange="applySavedAddressSelection(this.value)" class="w-full px-3 py-2.5 bg-paper border border-charcoal/25 font-cinzel text-xs text-charcoal">
+                            <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-antiqueSilver mb-1">Use Saved Address (Optional)</label>
+                            <select id="cod-saved-address-select" onchange="applySavedAddressSelection(this.value)" class="w-full px-3 py-2.5 bg-obsidian border border-antiqueSilver/25 font-cinzel text-xs text-etherealWhite focus:border-neonGold focus:outline-none">
                                 <option value="">-- Enter New Delivery Address Below --</option>
                             </select>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-charcoal/80 mb-1">Recipient Full Name *</label>
-                                <input type="text" id="cod-recipient-name" required minlength="2" maxlength="120" class="w-full px-3.5 py-2 bg-paper border border-charcoal/25 text-xs text-charcoal">
+                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-antiqueSilver mb-1">Recipient Full Name *</label>
+                                <input type="text" id="cod-recipient-name" required minlength="2" maxlength="120" class="w-full px-3.5 py-2 bg-obsidian border border-antiqueSilver/25 text-xs text-etherealWhite focus:border-neonGold focus:outline-none">
                             </div>
                             <div>
-                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-charcoal/80 mb-1">Indian Mobile Number (10 Digits) *</label>
-                                <input type="tel" id="cod-phone" required pattern="^(\+91)?[6-9][0-9]{9}$" placeholder="9876543210" class="w-full px-3.5 py-2 bg-paper border border-charcoal/25 text-xs text-charcoal">
+                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-antiqueSilver mb-1">Indian Mobile Number (10 Digits) *</label>
+                                <input type="tel" id="cod-phone" required pattern="^(\+91)?[6-9][0-9]{9}$" placeholder="9876543210" class="w-full px-3.5 py-2 bg-obsidian border border-antiqueSilver/25 text-xs text-etherealWhite placeholder-ashGrey focus:border-neonGold focus:outline-none">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-charcoal/80 mb-1">Address Line 1 (House / Street) *</label>
-                                <input type="text" id="cod-addr1" required minlength="3" maxlength="250" class="w-full px-3.5 py-2 bg-paper border border-charcoal/25 text-xs text-charcoal">
+                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-antiqueSilver mb-1">Address Line 1 (House / Street) *</label>
+                                <input type="text" id="cod-addr1" required minlength="3" maxlength="250" class="w-full px-3.5 py-2 bg-obsidian border border-antiqueSilver/25 text-xs text-etherealWhite focus:border-neonGold focus:outline-none">
                             </div>
                             <div>
-                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-charcoal/80 mb-1">Address Line 2 / Landmark</label>
-                                <input type="text" id="cod-addr2" maxlength="250" class="w-full px-3.5 py-2 bg-paper border border-charcoal/25 text-xs text-charcoal">
+                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-antiqueSilver mb-1">Address Line 2 / Landmark</label>
+                                <input type="text" id="cod-addr2" maxlength="250" class="w-full px-3.5 py-2 bg-obsidian border border-antiqueSilver/25 text-xs text-etherealWhite focus:border-neonGold focus:outline-none">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
-                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-charcoal/80 mb-1">City *</label>
-                                <input type="text" id="cod-city" required minlength="2" maxlength="100" class="w-full px-3.5 py-2 bg-paper border border-charcoal/25 text-xs text-charcoal">
+                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-antiqueSilver mb-1">City *</label>
+                                <input type="text" id="cod-city" required minlength="2" maxlength="100" class="w-full px-3.5 py-2 bg-obsidian border border-antiqueSilver/25 text-xs text-etherealWhite focus:border-neonGold focus:outline-none">
                             </div>
                             <div>
-                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-charcoal/80 mb-1">State *</label>
-                                <input type="text" id="cod-state" required minlength="2" maxlength="100" class="w-full px-3.5 py-2 bg-paper border border-charcoal/25 text-xs text-charcoal">
+                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-antiqueSilver mb-1">State *</label>
+                                <input type="text" id="cod-state" required minlength="2" maxlength="100" class="w-full px-3.5 py-2 bg-obsidian border border-antiqueSilver/25 text-xs text-etherealWhite focus:border-neonGold focus:outline-none">
                             </div>
                             <div>
-                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-charcoal/80 mb-1">PIN Code (6 Digits) *</label>
-                                <input type="text" id="cod-pincode" required pattern="^[1-9][0-9]{5}$" placeholder="110001" class="w-full px-3.5 py-2 bg-paper border border-charcoal/25 font-cinzel text-xs font-bold text-charcoal">
+                                <label class="block font-cinzel text-[10px] font-bold tracking-widest uppercase text-antiqueSilver mb-1">PIN Code (6 Digits) *</label>
+                                <input type="text" id="cod-pincode" required pattern="^[1-9][0-9]{5}$" placeholder="110001" class="w-full px-3.5 py-2 bg-obsidian border border-antiqueSilver/25 font-cinzel text-xs font-bold text-etherealWhite placeholder-ashGrey focus:border-neonGold focus:outline-none">
                             </div>
                         </div>
 
                         <div class="flex items-center space-x-2">
-                            <input type="checkbox" id="cod-save-address" checked class="accent-charcoal">
-                            <label for="cod-save-address" class="text-xs text-charcoal/80">Save this address to my Patron Ledger for future allocations</label>
+                            <input type="checkbox" id="cod-save-address" checked class="accent-neonGold">
+                            <label for="cod-save-address" class="text-xs text-antiqueSilver">Save this address to my Patron Ledger for future allocations</label>
                         </div>
 
                         <!-- Explicit Unchecked Marketing Consent (Never pre-checked) -->
-                        <div class="p-4 bg-paperDark/50 border border-charcoal/15 space-y-2">
-                            <span class="font-cinzel text-[10px] font-bold tracking-widest uppercase text-charcoal block">Optional Atelier Dispatches (Unchecked by Default)</span>
-                            <div class="flex flex-wrap gap-4 text-xs text-charcoal/80">
+                        <div class="p-4 bg-graphite/60 border border-antiqueSilver/15 space-y-2">
+                            <span class="font-cinzel text-[10px] font-bold tracking-widest uppercase text-mutedGold block">Optional Atelier Dispatches (Unchecked by Default)</span>
+                            <div class="flex flex-wrap gap-4 text-xs text-antiqueSilver">
                                 <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" id="cod-opt-table" class="accent-charcoal">
+                                    <input type="checkbox" id="cod-opt-table" class="accent-neonGold">
                                     <span>VATSOM TABLE (Culinary &amp; Edible)</span>
                                 </label>
                                 <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" id="cod-opt-atmosphere" class="accent-charcoal">
+                                    <input type="checkbox" id="cod-opt-atmosphere" class="accent-neonGold">
                                     <span>VATSOM ATMOSPHERE (Aromatic)</span>
                                 </label>
                                 <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" id="cod-opt-collections" class="accent-charcoal">
+                                    <input type="checkbox" id="cod-opt-collections" class="accent-neonGold">
                                     <span>Seasonal Harvest Releases</span>
                                 </label>
                             </div>
@@ -859,12 +986,12 @@
                         <!-- Cloudflare Turnstile Container -->
                         <div id="checkout-turnstile-container" class="flex justify-center"></div>
 
-                        <div id="cod-checkout-error" class="hidden p-3 bg-waxRed/10 border border-waxRed text-waxRed text-xs font-semibold"></div>
+                        <div id="cod-checkout-error" class="hidden p-3 bg-waxRed/20 border border-waxGlow text-etherealWhite text-xs font-semibold"></div>
 
-                        <div class="pt-3 border-t border-charcoal/20 flex justify-end gap-3">
-                            <button type="button" onclick="closePatronModal()" class="px-5 py-3 border border-charcoal/30 font-cinzel text-xs font-bold">CANCEL</button>
-                            <button type="submit" id="cod-submit-btn" class="px-8 py-3 bg-charcoal text-paper font-cinzel text-xs font-bold tracking-widest hover:bg-neutral-800 transition-all flex items-center space-x-2.5 shadow-xl">
-                                <img src="vatsom_logo.png" alt="" class="w-4 h-3.5 object-contain">
+                        <div class="pt-3 border-t border-antiqueSilver/20 flex justify-end gap-3">
+                            <button type="button" onclick="closePatronModal()" class="btn-silver-secondary px-5 py-3 font-cinzel text-xs font-bold">CANCEL</button>
+                            <button type="submit" id="cod-submit-btn" class="btn-gold-primary px-8 py-3 font-cinzel text-xs tracking-widest flex items-center space-x-2.5">
+                                <img src="vatsom_logo.png" alt="" class="w-4 h-3.5 object-contain brightness-0">
                                 <span>CONFIRM &amp; SEAL COD ORDER</span>
                             </button>
                         </div>
@@ -882,33 +1009,33 @@
 
                     <!-- TAB 4: MARKETING & RETENTION PREFERENCES -->
                     <form id="patron-prefs-view" onsubmit="savePatronPreferences(event)" class="hidden space-y-4">
-                        <p class="text-xs text-charcoal/75">
+                        <p class="text-xs text-antiqueSilver">
                             Manage your explicit communication preferences across VATSOM divisions. Transactional order &amp; dispatch receipts are always delivered.
                         </p>
-                        <div class="space-y-2.5 p-4 bg-paperDark/60 border border-charcoal/15 text-xs">
+                        <div class="space-y-2.5 p-4 bg-graphite/60 border border-antiqueSilver/15 text-xs text-moonlitSilver">
                             <label class="flex items-center space-x-2.5">
-                                <input type="checkbox" id="pref-table" class="accent-charcoal">
+                                <input type="checkbox" id="pref-table" class="accent-neonGold">
                                 <span class="font-semibold">VATSOM TABLE — Culinary &amp; Cold-Pressed Edible Oils</span>
                             </label>
                             <label class="flex items-center space-x-2.5">
-                                <input type="checkbox" id="pref-atmosphere" class="accent-charcoal">
+                                <input type="checkbox" id="pref-atmosphere" class="accent-neonGold">
                                 <span class="font-semibold">VATSOM ATMOSPHERE — Rare Aromatic Distillations</span>
                             </label>
                             <label class="flex items-center space-x-2.5">
-                                <input type="checkbox" id="pref-collections" class="accent-charcoal">
+                                <input type="checkbox" id="pref-collections" class="accent-neonGold">
                                 <span>New Seasonal Harvests &amp; Limited Allocations</span>
                             </label>
                             <label class="flex items-center space-x-2.5">
-                                <input type="checkbox" id="pref-updates" class="accent-charcoal">
+                                <input type="checkbox" id="pref-updates" class="accent-neonGold">
                                 <span>Botanical Education &amp; Replenishment Reminders</span>
                             </label>
                             <label class="flex items-center space-x-2.5">
-                                <input type="checkbox" id="pref-promos" class="accent-charcoal">
+                                <input type="checkbox" id="pref-promos" class="accent-neonGold">
                                 <span>Private Atelier Invitations &amp; Campaigns</span>
                             </label>
                         </div>
                         <div class="flex justify-end">
-                            <button type="submit" class="px-6 py-2.5 bg-charcoal text-paper font-cinzel text-xs font-bold tracking-widest">
+                            <button type="submit" class="btn-gold-primary px-6 py-2.5 font-cinzel text-xs tracking-widest">
                                 SAVE PREFERENCES
                             </button>
                         </div>
@@ -1004,8 +1131,8 @@
                 </div>
             </div>
 
-            <!-- Unfolding Parchment Banner (Generous inset padding so text never touches angled edges) -->
-            <div id="site-hero-banner" class="paper-unfold inline-block mb-10 px-10 sm:px-14 py-2.5 ribbed-paper text-charcoal font-cinzel text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] uppercase clip-triangle-hero shadow-lg">
+            <!-- Unfolding Metallic Banner (Generous inset padding so text never touches angled edges) -->
+            <div id="site-hero-banner" class="paper-unfold inline-block mb-10 px-10 sm:px-14 py-2.5 ribbed-paper text-moonlitSilver font-cinzel text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] uppercase clip-triangle-hero shadow-lg">
                 Cherished Beyond Time.
             </div>
 
@@ -1013,71 +1140,71 @@
             <p id="site-hero-subtitle" class="hidden"></p>
 
             <div class="paper-unfold flex flex-col sm:flex-row items-center justify-center gap-5" style="transition-delay: 120ms;">
-                <a href="#catalogue" class="w-full sm:w-auto px-9 py-4 ribbed-paper text-charcoal font-cinzel font-bold tracking-widest hover:bg-paperDark hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-3 shadow-2xl">
+                <a href="#catalogue" class="btn-gold-primary w-full sm:w-auto px-9 py-4 font-cinzel text-xs tracking-widest hover:-translate-y-0.5 flex items-center justify-center space-x-3">
                     <span>UNROLL CATALOGUE</span>
-                    <i class="fa-solid fa-arrow-down text-xs animate-bounce"></i>
+                    <i class="fa-solid fa-arrow-down text-xs animate-bounce text-obsidian"></i>
                 </a>
-                <a href="#alchemy" class="w-full sm:w-auto px-9 py-4 border border-paper/30 text-paper font-cinzel font-bold tracking-widest hover:bg-paper/10 transition-all text-center">
+                <a href="#alchemy" class="btn-silver-secondary w-full sm:w-auto px-9 py-4 font-cinzel text-xs font-bold tracking-widest text-center">
                     THE ALCHEMY SCROLL
                 </a>
             </div>
 
-            <!-- Square Feature Boxes with Paper Stack & Smooth Tilt -->
+            <!-- Square Feature Boxes with Metallic Stack & Smooth Tilt -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 text-left">
-                <div class="paper-unfold paper-stack paper-card ribbed-paper text-charcoal p-8 relative shadow-xl border-t-2 border-accentGold" data-delay="100">
+                <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 relative shadow-xl border-t-2 border-t-mutedGold" data-delay="100">
                     <div class="paper-sheen"></div>
                     <div class="paper-corner-curl"></div>
-                    <div class="font-cinzel font-bold text-accentGold text-xs mb-2 tracking-widest">01 / EXTRAIT DE PARFUM</div>
-                    <h3 class="font-cinzel font-bold text-lg mb-2">35% Pure Concentration</h3>
-                    <p class="text-xs text-charcoal/80 leading-relaxed">Macerated for 120 days in seasoned casks to command an enduring, tailoring-grade sillage from morning court to midnight study.</p>
+                    <div class="font-cinzel font-bold text-mutedGold text-xs mb-2 tracking-widest">01 / EXTRAIT DE PARFUM</div>
+                    <h3 class="font-cinzel font-bold text-lg text-etherealWhite mb-2">35% Pure Concentration</h3>
+                    <p class="text-xs text-antiqueSilver leading-relaxed">Macerated for 120 days in seasoned casks to command an enduring, tailoring-grade sillage from morning court to midnight study.</p>
                 </div>
-                <div class="paper-unfold paper-stack paper-card ribbed-paper text-charcoal p-8 relative shadow-xl border-t-2 border-accentGold" data-delay="200">
+                <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 relative shadow-xl border-t-2 border-t-mutedGold" data-delay="200">
                     <div class="paper-sheen"></div>
                     <div class="paper-corner-curl"></div>
-                    <div class="font-cinzel font-bold text-accentGold text-xs mb-2 tracking-widest">02 / MAYFAIR &amp; SAVILE HERITAGE</div>
-                    <h3 class="font-cinzel font-bold text-lg mb-2">Aristocratic Accords</h3>
-                    <p class="text-xs text-charcoal/80 leading-relaxed">Rare Speyside malt, English bridle leather, Florentine iris, and Royal Assam Oud composed with timeless British restraint.</p>
+                    <div class="font-cinzel font-bold text-mutedGold text-xs mb-2 tracking-widest">02 / MAYFAIR &amp; SAVILE HERITAGE</div>
+                    <h3 class="font-cinzel font-bold text-lg text-etherealWhite mb-2">Aristocratic Accords</h3>
+                    <p class="text-xs text-antiqueSilver leading-relaxed">Rare Speyside malt, English bridle leather, Florentine iris, and Royal Assam Oud composed with timeless British restraint.</p>
                 </div>
-                <div class="paper-unfold paper-stack paper-card ribbed-paper text-charcoal p-8 relative shadow-xl border-t-2 border-accentGold" data-delay="300">
+                <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 relative shadow-xl border-t-2 border-t-mutedGold" data-delay="300">
                     <div class="paper-sheen"></div>
                     <div class="paper-corner-curl"></div>
-                    <div class="font-cinzel font-bold text-accentGold text-xs mb-2 tracking-widest">03 / OBSIDIAN CRYSTAL FLACON</div>
-                    <h3 class="font-cinzel font-bold text-lg mb-2">Photon Shielding</h3>
-                    <p class="text-xs text-charcoal/80 leading-relaxed">Encased in heavy, hand-polished UV-obsidian crystal flacons to prevent photo-oxidation of rare botanical absolutes.</p>
+                    <div class="font-cinzel font-bold text-mutedGold text-xs mb-2 tracking-widest">03 / OBSIDIAN CRYSTAL FLACON</div>
+                    <h3 class="font-cinzel font-bold text-lg text-etherealWhite mb-2">Photon Shielding</h3>
+                    <p class="text-xs text-antiqueSilver leading-relaxed">Encased in heavy, hand-polished UV-obsidian crystal flacons to prevent photo-oxidation of rare botanical absolutes.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Product Catalogue Section -->
-    <section id="catalogue" class="py-24 px-6 bg-charcoal relative">
+    <section id="catalogue" class="py-24 px-6 bg-obsidian/65 relative border-t border-antiqueSilver/10">
         <div class="max-w-7xl mx-auto">
             <div class="paper-unfold text-center mb-10">
-                <span class="text-accentGold font-cinzel text-xs tracking-[0.3em] uppercase block mb-3">THE MAYFAIR VAULT</span>
-                <h2 class="font-cinzel text-4xl md:text-5xl font-bold text-paper">GENTLEMEN&rsquo;S PARFUM CATALOGUE</h2>
-                <div class="w-24 h-0.5 bg-accentGold mx-auto mt-6"></div>
+                <span class="text-mutedGold font-cinzel text-xs tracking-[0.32em] uppercase block mb-3">THE MAYFAIR VAULT</span>
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold text-etherealWhite tracking-wide">GENTLEMEN&rsquo;S PARFUM CATALOGUE</h2>
+                <div class="w-28 h-px bg-gradient-to-r from-transparent via-antiqueSilver/70 to-transparent mx-auto mt-6"></div>
             </div>
 
             <!-- Demo Catalogue & Site Testing Notice Banner -->
-            <div id="demo-catalogue-banner" class="paper-unfold max-w-3xl mx-auto mb-10 ribbed-paper text-charcoal px-6 py-4 shadow-xl border-l-4 border-accentGold flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div id="demo-catalogue-banner" class="paper-unfold max-w-3xl mx-auto mb-10 ribbed-paper text-moonlitSilver px-6 py-4 shadow-xl border-l-4 border-l-mutedGold flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
                 <div class="flex items-center space-x-3.5">
-                    <span class="px-2.5 py-1 bg-charcoal text-accentGold font-cinzel text-[10px] font-bold tracking-widest uppercase shrink-0">DEMO CATALOGUE</span>
-                    <p class="text-xs font-serif italic text-charcoal/85">
+                    <span class="px-2.5 py-1 bg-obsidian border border-mutedGold/50 text-goldenGlow font-cinzel text-[10px] font-bold tracking-widest uppercase shrink-0">DEMO CATALOGUE</span>
+                    <p class="text-sm font-gothic italic text-antiqueSilver">
                         We are currently testing the platform — the fragrance folios below are demonstration entries while our official commercial parfum collection is under final maceration.
                     </p>
                 </div>
-                <span class="font-cinzel text-[10px] font-bold tracking-widest text-charcoal/60 uppercase shrink-0">PREVIEW MODE</span>
+                <span class="font-cinzel text-[10px] font-bold tracking-widest text-ashGrey uppercase shrink-0">PREVIEW MODE</span>
             </div>
 
-            <!-- Interactive Paper Tab Filter -->
+            <!-- Interactive Metallic Tab Filter -->
             <div class="paper-unfold flex flex-wrap items-center justify-center gap-3 mb-14">
-                <button onclick="filterProducts('all')" data-filter="all" class="filter-tab ribbed-paper text-charcoal px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest shadow-lg transition-all -translate-y-1">
+                <button onclick="filterProducts('all')" data-filter="all" class="filter-tab bg-graphite border border-mutedGold text-goldenGlow px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest shadow-lg transition-all -translate-y-0.5">
                     ALL FOLIOS (6)
                 </button>
-                <button onclick="filterProducts('Edible')" data-filter="Edible" class="filter-tab bg-paper/10 text-paper hover:bg-paper/20 px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest transition-all">
+                <button onclick="filterProducts('Edible')" data-filter="Edible" class="filter-tab bg-celestialCharcoal/80 border border-antiqueSilver/20 text-antiqueSilver hover:border-mutedGold hover:text-etherealWhite px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest transition-all">
                     NOCTURNAL EXTRAITS
                 </button>
-                <button onclick="filterProducts('Aromatic')" data-filter="Aromatic" class="filter-tab bg-paper/10 text-paper hover:bg-paper/20 px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest transition-all">
+                <button onclick="filterProducts('Aromatic')" data-filter="Aromatic" class="filter-tab bg-celestialCharcoal/80 border border-antiqueSilver/20 text-antiqueSilver hover:border-mutedGold hover:text-etherealWhite px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest transition-all">
                     SARTORIAL EAU DE PARFUM
                 </button>
             </div>
@@ -1090,12 +1217,12 @@
     </section>
 
     <!-- The Alchemy Unrolling Parchment Scroll Section -->
-    <section id="alchemy" class="py-24 px-6 relative overflow-hidden bg-neutral-950/80 border-y border-paper/10">
+    <section id="alchemy" class="py-24 px-6 relative overflow-hidden bg-celestialCharcoal/75 border-y border-antiqueSilver/12">
         <div class="max-w-4xl mx-auto">
             <div class="paper-unfold text-center mb-14">
-                <span class="text-accentGold font-cinzel text-xs tracking-[0.3em] uppercase block mb-3">CODEX OF MACERATION</span>
-                <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-paper">THE PARFUMEUR&rsquo;S SCROLL</h2>
-                <p class="text-paper/60 text-sm mt-3 max-w-xl mx-auto font-light">
+                <span class="text-mutedGold font-cinzel text-xs tracking-[0.32em] uppercase block mb-3">CODEX OF MACERATION</span>
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-etherealWhite">THE PARFUMEUR&rsquo;S SCROLL</h2>
+                <p class="text-antiqueSilver text-sm mt-3 max-w-xl mx-auto font-light">
                     Each composition is inscribed on laid cotton paper and undergoes three unhurried acts of classical British perfumery.
                 </p>
             </div>
@@ -1106,20 +1233,20 @@
                 <div class="parchment-roller z-20"></div>
 
                 <!-- Unrolling Parchment Body -->
-                <div class="ribbed-paper text-charcoal px-8 md:px-14 py-12 shadow-2xl relative divide-y divide-charcoal/15">
+                <div class="ribbed-paper text-moonlitSilver px-8 md:px-14 py-12 shadow-2xl relative divide-y divide-antiqueSilver/15">
                     <!-- Act I -->
                     <div class="py-6 first:pt-0 flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div class="flex items-start space-x-5">
-                            <span class="font-cinzel text-3xl font-extrabold text-accentGold leading-none">01</span>
+                            <span class="font-cinzel text-3xl font-extrabold text-mutedGold leading-none">01</span>
                             <div>
-                                <span class="text-[11px] font-cinzel tracking-[0.25em] uppercase text-charcoal/60 block">Sartorial Accord Selection</span>
-                                <h3 class="font-cinzel text-xl font-bold mt-1">First-Cut Absolutes &amp; Rare Resins</h3>
-                                <p class="text-xs text-charcoal/80 leading-relaxed mt-2 max-w-lg">
+                                <span class="text-[11px] font-cinzel tracking-[0.25em] uppercase text-ashGrey block">Sartorial Accord Selection</span>
+                                <h3 class="font-cinzel text-xl font-bold text-etherealWhite mt-1">First-Cut Absolutes &amp; Rare Resins</h3>
+                                <p class="text-xs text-antiqueSilver leading-relaxed mt-2 max-w-lg">
                                     Three-year aged Florentine iris butter, Scottish highland peat, Calabrian bergamot, and wild Assam agarwood are weighed by hand in micro-lots.
                                 </p>
                             </div>
                         </div>
-                        <div class="shrink-0 text-right font-serif italic text-xs text-charcoal/70 border-l md:border-l border-charcoal/20 pl-4">
+                        <div class="shrink-0 text-right font-gothic italic text-sm text-antiqueSilver border-l md:border-l border-antiqueSilver/20 pl-4">
                             Purity: First-Cut Absolute<br>Cellar: 15°C Constant
                         </div>
                     </div>
@@ -1127,16 +1254,16 @@
                     <!-- Act II -->
                     <div class="py-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div class="flex items-start space-x-5">
-                            <span class="font-cinzel text-3xl font-extrabold text-accentGold leading-none">02</span>
+                            <span class="font-cinzel text-3xl font-extrabold text-mutedGold leading-none">02</span>
                             <div>
-                                <span class="text-[11px] font-cinzel tracking-[0.25em] uppercase text-charcoal/60 block">Charred Oak &amp; Amphora Ageing</span>
-                                <h3 class="font-cinzel text-xl font-bold mt-1">120-Day Extrait Maceration</h3>
-                                <p class="text-xs text-charcoal/80 leading-relaxed mt-2 max-w-lg">
+                                <span class="text-[11px] font-cinzel tracking-[0.25em] uppercase text-ashGrey block">Charred Oak &amp; Amphora Ageing</span>
+                                <h3 class="font-cinzel text-xl font-bold text-etherealWhite mt-1">120-Day Extrait Maceration</h3>
+                                <p class="text-xs text-antiqueSilver leading-relaxed mt-2 max-w-lg">
                                     Rested at 26% to 38% concentration in seasoned oak and dark glass carboys until top, heart, and base notes fuse into an unbroken velvet chord.
                                 </p>
                             </div>
                         </div>
-                        <div class="shrink-0 text-right font-serif italic text-xs text-charcoal/70 border-l border-charcoal/20 pl-4">
+                        <div class="shrink-0 text-right font-gothic italic text-sm text-antiqueSilver border-l border-antiqueSilver/20 pl-4">
                             Oil Concentration: 26% – 38%<br>Maceration: 2,880 Hours
                         </div>
                     </div>
@@ -1144,16 +1271,16 @@
                     <!-- Act III -->
                     <div class="py-6 last:pb-0 flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div class="flex items-start space-x-5">
-                            <span class="font-cinzel text-3xl font-extrabold text-accentGold leading-none">03</span>
+                            <span class="font-cinzel text-3xl font-extrabold text-mutedGold leading-none">03</span>
                             <div>
-                                <span class="text-[11px] font-cinzel tracking-[0.25em] uppercase text-charcoal/60 block">Chamois Filtration &amp; Wax Seal</span>
-                                <h3 class="font-cinzel text-xl font-bold mt-1">Heavy Cut-Crystal &amp; Hand-Numbered Dossier</h3>
-                                <p class="text-xs text-charcoal/80 leading-relaxed mt-2 max-w-lg">
+                                <span class="text-[11px] font-cinzel tracking-[0.25em] uppercase text-ashGrey block">Chamois Filtration &amp; Wax Seal</span>
+                                <h3 class="font-cinzel text-xl font-bold text-etherealWhite mt-1">Heavy Cut-Crystal &amp; Hand-Numbered Dossier</h3>
+                                <p class="text-xs text-antiqueSilver leading-relaxed mt-2 max-w-lg">
                                     Chilled and filtered through natural chamois cloth to preserve natural oils, decanted into obsidian crystal flacons, and sealed in crimson wax.
                                 </p>
                             </div>
                         </div>
-                        <div class="shrink-0 text-right font-serif italic text-xs text-charcoal/70 border-l border-charcoal/20 pl-4">
+                        <div class="shrink-0 text-right font-gothic italic text-sm text-antiqueSilver border-l border-antiqueSilver/20 pl-4">
                             Sillage: 14+ Hours<br>Flacon: UV-Obsidian Crystal
                         </div>
                     </div>
@@ -1166,49 +1293,49 @@
     </section>
 
     <!-- Philosophy / About Section -->
-    <section id="philosophy" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-charcoal to-neutral-950">
+    <section id="philosophy" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-obsidian via-celestialCharcoal/70 to-obsidian">
         <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-            <!-- Stacked Multi-Sheet Manifesto Card -->
-            <div class="paper-unfold paper-stack paper-card ribbed-paper text-charcoal p-8 md:p-12 shadow-2xl relative">
+            <!-- Stacked Multi-Sheet Metallic Manifesto Card -->
+            <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 md:p-12 shadow-2xl relative">
                 <div class="paper-sheen"></div>
                 <div class="paper-corner-curl"></div>
-                <div class="absolute -top-5 -right-5 w-16 h-14 bg-charcoal p-2.5 shadow-xl border border-accentGold/40 flex items-center justify-center">
+                <div class="absolute -top-5 -right-5 w-16 h-14 bg-obsidian p-2.5 shadow-xl border border-mutedGold/50 flex items-center justify-center">
                     <img src="vatsom_logo.png" alt="Vatsom Emblem" class="w-full h-full object-contain">
                 </div>
-                <span class="text-accentGold font-cinzel text-xs tracking-[0.2em] uppercase font-bold block mb-2">THE VATSOM MANIFESTO</span>
-                <h3 id="site-manifesto-title" class="font-cinzel text-3xl font-bold mb-6 leading-tight">Where British Sartorial Heritage Meets Haute Parfumerie</h3>
-                <p id="site-manifesto-p1" class="text-sm text-charcoal/80 leading-relaxed mb-6 font-sans">
+                <span class="text-mutedGold font-cinzel text-xs tracking-[0.22em] uppercase font-bold block mb-2">THE VATSOM MANIFESTO</span>
+                <h3 id="site-manifesto-title" class="font-cinzel text-3xl font-bold text-etherealWhite mb-6 leading-tight">Where British Sartorial Heritage Meets Haute Parfumerie</h3>
+                <p id="site-manifesto-p1" class="text-sm text-antiqueSilver leading-relaxed mb-6 font-sans">
                     Vatsom was founded on the conviction that a gentleman&rsquo;s fragrance should carry the same quiet authority as a bespoke Savile Row overcoat. Rejecting ephemeral synthetic trends, our parfumiers compose exclusively with high-concentration natural extraits and aged resins.
                 </p>
-                <p id="site-manifesto-p2" class="text-sm text-charcoal/80 leading-relaxed font-sans mb-6">
+                <p id="site-manifesto-p2" class="text-sm text-antiqueSilver leading-relaxed font-sans mb-6">
                     Every flacon is a private heirloom—cherished beyond time, evolving on skin from crisp morning tailoring to wood-panelled midnight chambers.
                 </p>
-                <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between text-xs font-serif italic text-charcoal/70">
+                <div class="pt-4 border-t border-antiqueSilver/15 flex items-center justify-between text-xs font-gothic italic text-ashGrey">
                     <span>Inscribed at the Vatsom Mayfair Atelier</span>
-                    <span class="font-cinzel not-italic font-bold text-charcoal tracking-widest">EDITION NO. IV-2026</span>
+                    <span class="font-cinzel not-italic font-bold text-moonlitSilver tracking-widest">EDITION NO. IV-2026</span>
                 </div>
             </div>
-            
+
             <div class="space-y-8">
                 <div class="paper-unfold flex items-start space-x-5">
-                    <div class="w-12 h-12 shrink-0 ribbed-paper clip-triangle flex items-center justify-center text-charcoal font-cinzel font-bold shadow-md">I</div>
+                    <div class="w-12 h-12 shrink-0 ribbed-paper clip-triangle flex items-center justify-center text-goldenGlow font-cinzel font-bold shadow-md">I</div>
                     <div>
-                        <h4 class="font-cinzel font-bold text-paper text-lg mb-1">Sartorial Presence</h4>
-                        <p class="text-paper/60 text-sm leading-relaxed">Structured olfactory architecture tailored for crisp worsted wool, French cuffs, and formal evening attire—never loud, always unforgettable.</p>
+                        <h4 class="font-cinzel font-bold text-etherealWhite text-lg mb-1">Sartorial Presence</h4>
+                        <p class="text-antiqueSilver text-sm leading-relaxed">Structured olfactory architecture tailored for crisp worsted wool, French cuffs, and formal evening attire—never loud, always unforgettable.</p>
                     </div>
                 </div>
                 <div class="paper-unfold flex items-start space-x-5" style="transition-delay: 120ms;">
-                    <div class="w-12 h-12 shrink-0 ribbed-paper clip-triangle flex items-center justify-center text-charcoal font-cinzel font-bold shadow-md">II</div>
+                    <div class="w-12 h-12 shrink-0 ribbed-paper clip-triangle flex items-center justify-center text-goldenGlow font-cinzel font-bold shadow-md">II</div>
                     <div>
-                        <h4 class="font-cinzel font-bold text-paper text-lg mb-1">Reserve Extrait Depth</h4>
-                        <p class="text-paper/60 text-sm leading-relaxed">Formulated at 24% to 38% oil concentration and aged for four months so every accord unfolds smoothly over fourteen hours.</p>
+                        <h4 class="font-cinzel font-bold text-etherealWhite text-lg mb-1">Reserve Extrait Depth</h4>
+                        <p class="text-antiqueSilver text-sm leading-relaxed">Formulated at 24% to 38% oil concentration and aged for four months so every accord unfolds smoothly over fourteen hours.</p>
                     </div>
                 </div>
                 <div class="paper-unfold flex items-start space-x-5" style="transition-delay: 240ms;">
-                    <div class="w-12 h-12 shrink-0 ribbed-paper clip-triangle flex items-center justify-center text-charcoal font-cinzel font-bold shadow-md">III</div>
+                    <div class="w-12 h-12 shrink-0 ribbed-paper clip-triangle flex items-center justify-center text-goldenGlow font-cinzel font-bold shadow-md">III</div>
                     <div>
-                        <h4 class="font-cinzel font-bold text-paper text-lg mb-1">The Tactile Paper Seal</h4>
-                        <p class="text-paper/60 text-sm leading-relaxed">Presented in ribbed cotton parchment dossiers with hand-stamped crimson wax and heavy cut-obsidian crystal flacons.</p>
+                        <h4 class="font-cinzel font-bold text-etherealWhite text-lg mb-1">The Tactile Paper Seal</h4>
+                        <p class="text-antiqueSilver text-sm leading-relaxed">Presented in ribbed cotton parchment dossiers with hand-stamped crimson wax and heavy cut-obsidian crystal flacons.</p>
                     </div>
                 </div>
             </div>
@@ -1216,7 +1343,7 @@
     </section>
 
     <!-- Footer -->
-    <footer id="contact" class="bg-charcoal border-t border-paper/10 py-16 px-6">
+    <footer id="contact" class="bg-obsidian border-t border-antiqueSilver/15 py-16 px-6">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
             <div class="md:col-span-2">
                 <div class="flex items-center space-x-3 mb-4">
@@ -1225,44 +1352,44 @@
                         <img src="vatsom_logo.png" alt="" aria-hidden="true" class="origami-flap-left">
                         <img src="vatsom_logo.png" alt="" aria-hidden="true" class="origami-flap-right">
                     </div>
-                    <span class="font-cinzel text-xl font-bold tracking-widest text-paper">VATSOM</span>
+                    <span class="font-cinzel text-xl font-bold tracking-widest text-etherealWhite">VATSOM</span>
                 </div>
-                <p class="text-paper/60 text-sm max-w-sm mb-6 font-light">
+                <p class="text-antiqueSilver text-sm max-w-sm mb-6 font-light">
                     Cherished Beyond Time. Purveyors of British gentlemen&rsquo;s haute parfumerie, reserve extraits, and bespoke olfactory creations.
                 </p>
                 <div class="flex space-x-4">
-                    <a href="#" class="w-10 h-10 rounded-full border border-paper/20 flex items-center justify-center text-paper hover:bg-paper hover:text-charcoal transition-all"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" class="w-10 h-10 rounded-full border border-paper/20 flex items-center justify-center text-paper hover:bg-paper hover:text-charcoal transition-all"><i class="fa-brands fa-pinterest"></i></a>
-                    <a href="#" class="w-10 h-10 rounded-full border border-paper/20 flex items-center justify-center text-paper hover:bg-paper hover:text-charcoal transition-all"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-antiqueSilver/25 flex items-center justify-center text-moonlitSilver hover:border-neonGold hover:text-neonGold hover:bg-graphite transition-all"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-antiqueSilver/25 flex items-center justify-center text-moonlitSilver hover:border-neonGold hover:text-neonGold hover:bg-graphite transition-all"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-antiqueSilver/25 flex items-center justify-center text-moonlitSilver hover:border-neonGold hover:text-neonGold hover:bg-graphite transition-all"><i class="fa-brands fa-x-twitter"></i></a>
                 </div>
             </div>
 
             <div>
-                <h4 class="font-cinzel font-bold text-paper tracking-wider mb-4">CATALOGUE</h4>
-                <ul class="space-y-2 text-sm text-paper/70 font-light">
-                    <li><a href="#catalogue" onclick="filterProducts('Edible')" class="hover:text-accentGold transition-colors">Nocturnal Extraits</a></li>
-                    <li><a href="#catalogue" onclick="filterProducts('Aromatic')" class="hover:text-accentGold transition-colors">Sartorial Eau de Parfum</a></li>
-                    <li><a href="#catalogue" onclick="filterProducts('all')" class="hover:text-accentGold transition-colors">Mayfair Private Reserves</a></li>
-                    <li><a href="#alchemy" class="hover:text-accentGold transition-colors">The Parfumeur&rsquo;s Scroll</a></li>
+                <h4 class="font-cinzel font-bold text-etherealWhite tracking-wider mb-4">CATALOGUE</h4>
+                <ul class="space-y-2 text-sm text-antiqueSilver font-light">
+                    <li><a href="#catalogue" onclick="filterProducts('Edible')" class="hover:text-goldenGlow transition-colors">Nocturnal Extraits</a></li>
+                    <li><a href="#catalogue" onclick="filterProducts('Aromatic')" class="hover:text-goldenGlow transition-colors">Sartorial Eau de Parfum</a></li>
+                    <li><a href="#catalogue" onclick="filterProducts('all')" class="hover:text-goldenGlow transition-colors">Mayfair Private Reserves</a></li>
+                    <li><a href="#alchemy" class="hover:text-goldenGlow transition-colors">The Parfumeur&rsquo;s Scroll</a></li>
                 </ul>
             </div>
 
             <div>
-                <h4 class="font-cinzel font-bold text-paper tracking-wider mb-4">CONCIERGE</h4>
-                <ul class="space-y-2 text-sm text-paper/70 font-light">
-                    <li><a href="#catalogue" class="hover:text-accentGold transition-colors">Private Flacon Allocation</a></li>
-                    <li><a href="#alchemy" class="hover:text-accentGold transition-colors">Maceration &amp; Sillage Dossiers</a></li>
-                    <li><a href="#philosophy" class="hover:text-accentGold transition-colors">Bespoke Commissioning</a></li>
-                    <li><a href="#contact" class="hover:text-accentGold transition-colors">Inquiries &amp; Support</a></li>
+                <h4 class="font-cinzel font-bold text-etherealWhite tracking-wider mb-4">CONCIERGE</h4>
+                <ul class="space-y-2 text-sm text-antiqueSilver font-light">
+                    <li><a href="#catalogue" class="hover:text-goldenGlow transition-colors">Private Flacon Allocation</a></li>
+                    <li><a href="#alchemy" class="hover:text-goldenGlow transition-colors">Maceration &amp; Sillage Dossiers</a></li>
+                    <li><a href="#philosophy" class="hover:text-goldenGlow transition-colors">Bespoke Commissioning</a></li>
+                    <li><a href="#contact" class="hover:text-goldenGlow transition-colors">Inquiries &amp; Support</a></li>
                 </ul>
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto pt-8 border-t border-paper/10 flex flex-col sm:flex-row items-center justify-between text-xs text-paper/50">
+        <div class="max-w-7xl mx-auto pt-8 border-t border-antiqueSilver/12 flex flex-col sm:flex-row items-center justify-between text-xs text-ashGrey">
             <p>&copy; 2026 VATSOM Haute Parfumerie. Cherished Beyond Time. All rights reserved.</p>
             <div class="flex space-x-6 mt-4 sm:mt-0">
-                <a href="#" class="hover:text-paper transition-colors">Privacy Policy</a>
-                <a href="#" class="hover:text-paper transition-colors">Terms of Allocation</a>
+                <a href="#" class="hover:text-etherealWhite transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-etherealWhite transition-colors">Terms of Allocation</a>
             </div>
         </div>
     </footer>
@@ -1663,14 +1790,14 @@
             });
         }
 
-        // Filter Products with Paper Flip Transition
+        // Filter Products with Metallic Tab Transition
         function filterProducts(tag) {
             activeFilter = tag;
             document.querySelectorAll('.filter-tab').forEach(btn => {
                 if (btn.dataset.filter === tag) {
-                    btn.className = 'filter-tab ribbed-paper text-charcoal px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest shadow-lg transition-all -translate-y-1';
+                    btn.className = 'filter-tab bg-graphite border border-mutedGold text-goldenGlow px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest shadow-lg transition-all -translate-y-0.5';
                 } else {
-                    btn.className = 'filter-tab bg-paper/10 text-paper hover:bg-paper/20 px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest transition-all';
+                    btn.className = 'filter-tab bg-celestialCharcoal/80 border border-antiqueSilver/20 text-antiqueSilver hover:border-mutedGold hover:text-etherealWhite px-6 py-2.5 font-cinzel text-xs font-bold tracking-widest transition-all';
                 }
             });
             renderProducts();
@@ -1762,10 +1889,10 @@
 
             if (filtered.length === 0) {
                 productGrid.innerHTML = `
-                <div class="col-span-full paper-unfold is-visible paper-stack ribbed-paper text-charcoal p-12 text-center shadow-2xl">
-                    <span class="text-xs uppercase font-cinzel text-accentGold font-bold tracking-widest block mb-2">Mayfair Vault</span>
-                    <h3 class="font-cinzel text-2xl font-bold mb-2">Parfum Allocations Under Maceration</h3>
-                    <p class="text-xs font-serif italic text-charcoal/75 max-w-md mx-auto">Current oak-aged extrait lots are undergoing final filtration, sillage testing, and flacon sealing before commercial release.</p>
+                <div class="col-span-full paper-unfold is-visible paper-stack ribbed-paper text-moonlitSilver p-12 text-center shadow-2xl">
+                    <span class="text-xs uppercase font-cinzel text-mutedGold font-bold tracking-widest block mb-2">Mayfair Vault</span>
+                    <h3 class="font-cinzel text-2xl font-bold text-etherealWhite mb-2">Parfum Allocations Under Maceration</h3>
+                    <p class="text-sm font-gothic italic text-antiqueSilver max-w-md mx-auto">Current oak-aged extrait lots are undergoing final filtration, sillage testing, and flacon sealing before commercial release.</p>
                 </div>`;
                 return;
             }
@@ -1774,41 +1901,41 @@
                 const safeId = escapeAttrClient(product.id);
                 const cardImgSrc = resolvePerfumeCardImage(product);
                 return `
-                <div onclick="openProductModal('${safeId}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal('${safeId}');}" class="paper-unfold paper-stack paper-card ribbed-paper text-charcoal p-0 relative flex flex-col justify-between shadow-2xl group cursor-pointer overflow-hidden min-h-[540px]" data-delay="${index * 70}">
+                <div onclick="openProductModal('${safeId}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal('${safeId}');}" class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-0 relative flex flex-col justify-between shadow-2xl group cursor-pointer overflow-hidden min-h-[540px]" data-delay="${index * 70}">
                     <div class="paper-sheen"></div>
                     <div class="paper-corner-curl"></div>
 
-                    <!-- Geometric Badge -->
-                    <div class="absolute top-0 right-0 bg-charcoal text-paper px-4 py-1.5 text-xs font-cinzel tracking-widest clip-card-badge z-20">
+                    <!-- Geometric Metallic Badge -->
+                    <div class="absolute top-0 right-0 bg-obsidian/90 border-b border-l border-antiqueSilver/25 text-goldenGlow px-4 py-1.5 text-[11px] font-cinzel tracking-widest clip-card-badge z-20">
                         ${product.badge}
                     </div>
 
-                    <!-- TOP HALF OF CARD: Borderless Edge-to-Edge Perfume Image (50% of Card) -->
-                    <div class="relative w-full h-64 sm:h-72 m-0 p-0 border-0 overflow-hidden bg-charcoal shrink-0">
+                    <!-- TOP HALF OF CARD: Borderless Edge-to-Edge Perfume Image (50% of Card, Zero Heavy Overlays) -->
+                    <div class="relative w-full h-64 sm:h-72 m-0 p-0 border-0 overflow-hidden bg-obsidian shrink-0 border-b border-antiqueSilver/15">
                         <img src="${cardImgSrc}" alt="${escapeAttrClient(product.name)}" class="w-full h-full object-cover object-center block border-0 m-0 p-0 select-none transition-transform duration-700 ease-out group-hover:scale-105">
                         <!-- Image Option Trigger (Allows setting/replacing the borderless card image anytime) -->
-                        <button type="button" onclick="event.stopPropagation(); triggerCardImageUpload('${safeId}');" title="Set or change perfume photograph" class="absolute top-3 left-3 z-20 px-2.5 py-1 bg-black/65 hover:bg-charcoal text-paper/85 hover:text-accentGold font-cinzel text-[9px] tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity flex items-center space-x-1.5 backdrop-blur-sm">
-                            <i class="fa-regular fa-image text-[10px] text-accentGold"></i>
+                        <button type="button" onclick="event.stopPropagation(); triggerCardImageUpload('${safeId}');" title="Set or change perfume photograph" class="absolute top-3 left-3 z-20 px-2.5 py-1 bg-obsidian/75 hover:bg-graphite border border-antiqueSilver/25 text-moonlitSilver hover:text-neonGold font-cinzel text-[9px] tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity flex items-center space-x-1.5 backdrop-blur-sm">
+                            <i class="fa-regular fa-image text-[10px] text-goldenGlow"></i>
                             <span>IMAGE</span>
                         </button>
                     </div>
 
-                    <!-- BOTTOM HALF OF CARD: Perfume Details, Olfactory Pyramid & Allocation Controls -->
+                    <!-- BOTTOM HALF OF CARD: Curated Gallery Dossier & Luminous Gold Purchase Control -->
                     <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between relative z-10">
                         <div>
-                            <span class="text-xs uppercase font-cinzel text-accentGold font-bold tracking-widest block mb-1.5">${product.category}</span>
-                            <h3 class="font-cinzel text-2xl font-bold mb-2 group-hover:text-accentGold transition-colors">${product.name}</h3>
-                            <div class="text-xs font-serif italic text-charcoal/75 mb-3.5 tracking-wide border-l-2 border-accentGold pl-3">${product.notes}</div>
-                            <p class="text-xs text-charcoal/80 leading-relaxed">${product.description}</p>
+                            <span class="text-xs uppercase font-cinzel text-mutedGold font-bold tracking-widest block mb-1.5">${product.category}</span>
+                            <h3 class="font-cinzel text-2xl font-bold text-etherealWhite mb-2 group-hover:text-goldenGlow transition-colors">${product.name}</h3>
+                            <div class="text-sm font-gothic italic text-antiqueSilver mb-3.5 tracking-wide border-l-2 border-mutedGold pl-3">${product.notes}</div>
+                            <p class="text-xs text-antiqueSilver/90 leading-relaxed">${product.description}</p>
                         </div>
 
-                        <div class="pt-5 border-t border-charcoal/15 flex items-center justify-between mt-5">
+                        <div class="pt-5 border-t border-antiqueSilver/15 flex items-center justify-between mt-5 gap-3">
                             <div>
-                                <span class="text-[11px] font-cinzel tracking-wider text-charcoal/60 block">FLACON: ${product.volume}</span>
-                                <span class="font-cinzel font-bold text-2xl">$${Number(product.price).toFixed(2)}</span>
+                                <span class="text-[11px] font-cinzel tracking-wider text-ashGrey block">FLACON: ${product.volume}</span>
+                                <span class="font-cinzel font-bold text-2xl text-etherealWhite">$${Number(product.price).toFixed(2)}</span>
                             </div>
-                            <button type="button" onclick="event.stopPropagation(); addToCart('${safeId}');" class="bg-charcoal text-paper px-5 py-3 font-cinzel text-xs font-bold tracking-widest hover:bg-neutral-800 active:scale-95 transition-all flex items-center space-x-2.5 shadow-md">
-                                <img src="vatsom_logo.png" alt="" class="w-4 h-3.5 object-contain shrink-0">
+                            <button type="button" onclick="event.stopPropagation(); addToCart('${safeId}');" class="btn-gold-primary px-5 py-3 font-cinzel text-xs tracking-widest active:scale-95 flex items-center space-x-2.5 shrink-0">
+                                <img src="vatsom_logo.png" alt="" class="w-4 h-3.5 object-contain shrink-0 brightness-0">
                                 <span>ADD TO CART</span>
                             </button>
                         </div>
@@ -1926,9 +2053,9 @@
 
             document.querySelectorAll('.modal-plate-btn').forEach((btn, idx) => {
                 if (idx === activeModalPlate) {
-                    btn.className = 'modal-plate-btn w-2.5 h-2.5 rounded-full bg-accentGold border border-accentGold scale-125 shadow-[0_0_8px_rgba(197,160,89,0.75)] transition-all duration-300';
+                    btn.className = 'modal-plate-btn w-2.5 h-2.5 rounded-full bg-neonGold border border-neonGold scale-125 shadow-[0_0_10px_rgba(255,211,78,0.85)] transition-all duration-300';
                 } else {
-                    btn.className = 'modal-plate-btn w-2.5 h-2.5 rounded-full bg-black border border-paper/35 hover:border-accentGold transition-all duration-300';
+                    btn.className = 'modal-plate-btn w-2.5 h-2.5 rounded-full bg-obsidian border border-antiqueSilver/40 hover:border-neonGold transition-all duration-300';
                 }
             });
 
@@ -2054,10 +2181,10 @@
 
             if (cart.length === 0) {
                 cartItemsContainer.innerHTML = `
-                    <div class="text-center py-16 text-charcoal/60">
-                        <i class="fa-solid fa-scroll text-4xl mb-3 text-charcoal/35"></i>
-                        <p class="font-cinzel text-sm font-bold">Your order parchment is blank.</p>
-                        <p class="text-xs mt-1 font-serif italic">Select an elixir from the vault to inscribe your allocation.</p>
+                    <div class="text-center py-16 text-antiqueSilver">
+                        <i class="fa-solid fa-scroll text-4xl mb-3 text-ashGrey/60"></i>
+                        <p class="font-cinzel text-sm font-bold text-etherealWhite">Your order parchment is blank.</p>
+                        <p class="text-sm mt-1 font-gothic italic text-antiqueSilver">Select an elixir from the vault to inscribe your allocation.</p>
                     </div>
                 `;
                 return;
@@ -2068,16 +2195,16 @@
                 return `
                 <div data-cart-item-id="${safeItemId}" class="py-4 flex items-center justify-between transition-all">
                     <div class="flex-1 pr-4">
-                        <h4 class="font-cinzel font-bold text-sm text-charcoal">${item.name}</h4>
-                        <span class="text-xs text-charcoal/60 font-serif italic">${item.volume} &bull; $${Number(item.price).toFixed(2)} each</span>
+                        <h4 class="font-cinzel font-bold text-sm text-etherealWhite">${item.name}</h4>
+                        <span class="text-xs text-antiqueSilver font-gothic italic">${item.volume} &bull; $${Number(item.price).toFixed(2)} each</span>
                     </div>
                     <div class="flex items-center space-x-3">
-                        <div class="flex items-center border border-charcoal/25 bg-paperDark shadow-inner">
-                            <button onclick="updateQuantity('${safeItemId}', -1)" class="px-2.5 py-1 text-xs hover:bg-charcoal/10 transition-colors">-</button>
+                        <div class="flex items-center border border-antiqueSilver/25 bg-graphite text-etherealWhite shadow-inner">
+                            <button onclick="updateQuantity('${safeItemId}', -1)" class="px-2.5 py-1 text-xs hover:bg-obsidian/70 hover:text-neonGold transition-colors">-</button>
                             <span class="px-2.5 text-xs font-bold font-cinzel">${item.quantity}</span>
-                            <button onclick="updateQuantity('${safeItemId}', 1)" class="px-2.5 py-1 text-xs hover:bg-charcoal/10 transition-colors">+</button>
+                            <button onclick="updateQuantity('${safeItemId}', 1)" class="px-2.5 py-1 text-xs hover:bg-obsidian/70 hover:text-neonGold transition-colors">+</button>
                         </div>
-                        <button onclick="removeItem('${safeItemId}')" class="text-charcoal/50 hover:text-red-800 transition-colors p-1" title="Crumple &amp; strike from slip">
+                        <button onclick="removeItem('${safeItemId}')" class="text-ashGrey hover:text-neonGold transition-colors p-1" title="Crumple &amp; strike from slip">
                             <i class="fa-solid fa-trash-can text-xs"></i>
                         </button>
                     </div>
@@ -2093,8 +2220,8 @@
             if (btn) {
                 btn.textContent = window.ENABLE_PAPER_CRUMPLE ? 'CRUMPLE: ON' : 'CRUMPLE: OFF';
                 btn.className = window.ENABLE_PAPER_CRUMPLE
-                    ? 'px-2.5 py-1 text-[10px] font-cinzel font-bold tracking-wider bg-charcoal text-accentGold border border-charcoal/20 hover:opacity-85 transition-all'
-                    : 'px-2.5 py-1 text-[10px] font-cinzel font-bold tracking-wider bg-paperDark text-charcoal/60 border border-charcoal/20 hover:opacity-85 transition-all';
+                    ? 'px-2.5 py-1 text-[10px] font-cinzel font-bold tracking-wider bg-graphite text-goldenGlow border border-antiqueSilver/25 hover:border-mutedGold transition-all'
+                    : 'px-2.5 py-1 text-[10px] font-cinzel font-bold tracking-wider bg-obsidian text-ashGrey border border-antiqueSilver/15 hover:border-antiqueSilver/35 transition-all';
             }
         }
 
@@ -2428,16 +2555,16 @@
             }
             if (listEl) {
                 if (savedPatronAddresses.length === 0) {
-                    listEl.innerHTML = `<p class="text-xs font-serif italic text-charcoal/65">No saved addresses yet. Addresses used during COD checkout can be saved automatically.</p>`;
+                    listEl.innerHTML = `<p class="text-sm font-gothic italic text-antiqueSilver">No saved addresses yet. Addresses used during COD checkout can be saved automatically.</p>`;
                     return;
                 }
                 listEl.innerHTML = savedPatronAddresses.map(a => `
-                    <div class="p-4 bg-paperDark/60 border border-charcoal/15 flex items-center justify-between">
+                    <div class="p-4 bg-graphite/65 border border-antiqueSilver/15 flex items-center justify-between">
                         <div>
-                            <span class="font-cinzel font-bold text-xs text-charcoal">${a.recipientName} (${a.phoneNumber})</span>
-                            <p class="text-xs text-charcoal/75 mt-0.5">${a.addressLine1}${a.addressLine2 ? ', ' + a.addressLine2 : ''}, ${a.city}, ${a.state} — <strong>${a.pinCode}</strong></p>
+                            <span class="font-cinzel font-bold text-xs text-etherealWhite">${a.recipientName} (${a.phoneNumber})</span>
+                            <p class="text-xs text-antiqueSilver mt-0.5">${a.addressLine1}${a.addressLine2 ? ', ' + a.addressLine2 : ''}, ${a.city}, ${a.state} — <strong class="text-etherealWhite">${a.pinCode}</strong></p>
                         </div>
-                        <button type="button" onclick="removeSavedAddress('${a.id}')" class="text-xs text-waxRed hover:underline font-cinzel">Remove</button>
+                        <button type="button" onclick="removeSavedAddress('${a.id}')" class="text-xs text-goldenGlow hover:underline font-cinzel">Remove</button>
                     </div>
                 `).join('');
             }
@@ -2469,24 +2596,24 @@
             const listEl = document.getElementById('patron-orders-list');
             if (!listEl) return;
             if (patronOrders.length === 0) {
-                listEl.innerHTML = `<p class="text-xs font-serif italic text-charcoal/65 py-6 text-center">No COD allocations recorded under your account yet.</p>`;
+                listEl.innerHTML = `<p class="text-sm font-gothic italic text-antiqueSilver py-6 text-center">No COD allocations recorded under your account yet.</p>`;
                 return;
             }
             listEl.innerHTML = patronOrders.map(o => {
-                const itemsHtml = (o.items || []).map(i => `<div class="text-xs">${i.quantity}× ${i.name} (${i.volume}) — $${Number(i.lineTotal || i.price * i.quantity).toFixed(2)}</div>`).join('');
+                const itemsHtml = (o.items || []).map(i => `<div class="text-xs text-moonlitSilver">${i.quantity}× ${i.name} (${i.volume}) — $${Number(i.lineTotal || i.price * i.quantity).toFixed(2)}</div>`).join('');
                 const trackingHtml = o.tracking
-                    ? `<div class="mt-2 pt-2 border-t border-charcoal/10 text-[11px] text-charcoal/80">
-                         <i class="fa-solid fa-truck-fast text-accentGold mr-1"></i>
-                         <strong>${o.tracking.courierName}</strong> &bull; AWB: <span class="font-cinzel font-bold">${o.tracking.awbNumber}</span> &bull; State: ${o.tracking.currentShipmentState}
+                    ? `<div class="mt-2 pt-2 border-t border-antiqueSilver/12 text-[11px] text-antiqueSilver">
+                         <i class="fa-solid fa-truck-fast text-goldenGlow mr-1"></i>
+                         <strong class="text-etherealWhite">${o.tracking.courierName}</strong> &bull; AWB: <span class="font-cinzel font-bold text-goldenGlow">${o.tracking.awbNumber}</span> &bull; State: ${o.tracking.currentShipmentState}
                        </div>`
-                    : `<div class="mt-2 pt-2 border-t border-charcoal/10 text-[11px] font-serif italic text-charcoal/60">Awaiting courier AWB inscription from the Vatsom Chancery.</div>`;
+                    : `<div class="mt-2 pt-2 border-t border-antiqueSilver/12 text-[11px] font-gothic italic text-ashGrey">Awaiting courier AWB inscription from the Vatsom Chancery.</div>`;
                 return `
-                    <div class="p-4 bg-paperDark/65 border border-charcoal/20 space-y-1.5">
+                    <div class="p-4 bg-graphite/65 border border-antiqueSilver/20 space-y-1.5">
                         <div class="flex items-center justify-between">
-                            <span class="font-cinzel font-bold text-sm text-charcoal">${o.orderId}</span>
-                            <span class="px-2.5 py-0.5 bg-charcoal text-accentGold font-cinzel text-[10px] font-bold tracking-widest uppercase">${o.status} (${o.orderStatus})</span>
+                            <span class="font-cinzel font-bold text-sm text-etherealWhite">${o.orderId}</span>
+                            <span class="px-2.5 py-0.5 bg-obsidian border border-mutedGold/50 text-goldenGlow font-cinzel text-[10px] font-bold tracking-widest uppercase">${o.status} (${o.orderStatus})</span>
                         </div>
-                        <div class="text-[11px] text-charcoal/60 font-serif italic">${o.date} &bull; COD Total: <strong class="font-cinzel not-italic text-charcoal">$${Number(o.total).toFixed(2)}</strong></div>
+                        <div class="text-[11px] text-antiqueSilver font-gothic italic">${o.date} &bull; COD Total: <strong class="font-cinzel not-italic text-goldenGlow">$${Number(o.total).toFixed(2)}</strong></div>
                         <div class="pt-1 space-y-0.5">${itemsHtml}</div>
                         ${trackingHtml}
                     </div>
@@ -2565,8 +2692,8 @@
                 const btn = document.getElementById(`ptab-${t}`);
                 if (btn) {
                     btn.className = t === tab
-                        ? 'px-4 py-2 bg-charcoal text-paper font-cinzel text-[11px] font-bold tracking-wider'
-                        : 'px-4 py-2 bg-paperDark text-charcoal font-cinzel text-[11px] font-bold tracking-wider';
+                        ? 'px-4 py-2 bg-neonGold text-obsidian font-cinzel text-[11px] font-extrabold tracking-wider'
+                        : 'px-4 py-2 bg-graphite text-antiqueSilver border border-antiqueSilver/20 hover:border-mutedGold hover:text-etherealWhite font-cinzel text-[11px] font-bold tracking-wider';
                 }
                 if (views[t]) {
                     if (t === tab) views[t].classList.remove('hidden');
