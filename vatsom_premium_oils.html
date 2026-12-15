@@ -86,15 +86,13 @@
             color: #E6E9EE;
         }
 
-        /* Hero Cinematic Painted Cathedral & God-Rays Stage */
+        /* Hero Cinematic Painted Mortglay Artwork Stage */
         .celestial-hero-stage {
-            background-color: #1A1D23;
-            background-image:
-                linear-gradient(180deg, rgba(15, 17, 21, 0.48) 0%, rgba(20, 23, 29, 0.22) 38%, rgba(15, 17, 21, 0.56) 76%, #0F1115 100%),
-                radial-gradient(ellipse 70% 55% at 72% 8%, rgba(255, 255, 255, 0.22) 0%, transparent 65%),
-                url('origami/celestial_hero_bg.jpg');
-            background-size: cover;
-            background-position: center 35%;
+            background-color: #0F1115;
+        }
+        .celestial-hero-img {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: high-quality;
         }
 
         /* Liquid Silver Metallic Heading Treatment (Inspired by MORTGLAY lettering) */
@@ -801,79 +799,73 @@
         </div>
     </div>
 
-    <!-- Hero Section (Luminous Misty Cathedral & Volumetric God-Rays) -->
-    <section class="celestial-hero-stage relative min-h-[94vh] flex items-center justify-center px-6 py-24 overflow-hidden">
-        <!-- Subtle Top Mist Vignette -->
-        <div id="hero-bg-triangle" class="absolute inset-0 pointer-events-none transition-transform duration-75" style="background: radial-gradient(circle at 50% 34%, rgba(255,255,255,0.10) 0%, transparent 56%);"></div>
+    <!-- Hero Section (High-Definition Unobstructed Mortglay Artwork Showcase) -->
+    <section class="celestial-hero-stage relative min-h-[92vh] flex flex-col justify-end items-center px-6 pt-24 pb-10 sm:pb-12 overflow-hidden">
+        <!-- Full-Bleed Crisp HD Mortglay Artwork (Zero blur, unobstructed central MORTGLAY wordmark) -->
+        <img
+            src="origami/celestial_hero_bg.jpg"
+            alt="Mortglay — Gothic Celestial Artwork"
+            fetchpriority="high"
+            decoding="sync"
+            class="celestial-hero-img absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0"
+        >
 
-        <div class="max-w-5xl mx-auto text-center relative z-10 w-full">
-            <!-- Vacant Logo Sanctuary (Reserved for upcoming brand emblem, framed by delicate celestial silver arc) -->
-            <div class="paper-unfold mb-8 flex flex-col items-center justify-center">
-                <div id="hero-origami-logo" class="origami-logo-wrap relative w-72 h-32 md:w-96 md:h-40 flex items-center justify-center" aria-label="Brand emblem sanctuary">
-                    <!-- Delicate Hairline Celestial Arc inspired by reference artwork -->
-                    <svg class="w-full h-full opacity-55 pointer-events-none select-none" viewBox="0 0 420 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="celestialArcGrad" x1="20" y1="145" x2="400" y2="145" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#E6E9EE" stop-opacity="0"/>
-                                <stop offset="28%" stop-color="#E6E9EE" stop-opacity="0.45"/>
-                                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"/>
-                                <stop offset="72%" stop-color="#E6E9EE" stop-opacity="0.45"/>
-                                <stop offset="100%" stop-color="#E6E9EE" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M 28 148 A 188 188 0 0 1 392 148" stroke="url(#celestialArcGrad)" stroke-width="0.9"/>
-                        <!-- Subtle star glint at apex -->
-                        <path d="M 210 14 L 211.5 22 L 219.5 23.5 L 211.5 25 L 210 33 L 208.5 25 L 200.5 23.5 L 208.5 22 Z" fill="#FFFFFF" opacity="0.85"/>
-                    </svg>
-                </div>
-            </div>
+        <!-- Minimal Top & Bottom Edge Fades Only (Middle 16%-78% stays 100% crystal-clear so MORTGLAY is sharp & unobstructed) -->
+        <div class="absolute inset-0 pointer-events-none z-[1]" style="background: linear-gradient(180deg, rgba(10,12,16,0.52) 0%, rgba(10,12,16,0.0) 18%, rgba(10,12,16,0.0) 76%, rgba(15,17,21,0.88) 93%, #0F1115 100%);"></div>
 
+        <!-- Vacant Logo Anchor (Zero visual clutter over artwork) -->
+        <div id="hero-origami-logo" class="origami-logo-wrap sr-only" aria-hidden="true"></div>
+
+        <!-- Bottom-Anchored Tagline & Primary Actions (Positioned below the MORTGLAY wordmark over the rocky foreground) -->
+        <div class="max-w-5xl mx-auto text-center relative z-10 w-full mt-auto">
             <!-- Ethereal Frosted Silver Tagline Inscription -->
-            <div id="site-hero-banner" class="paper-unfold inline-flex items-center space-x-4 mb-10 px-9 sm:px-12 py-2.5 bg-obsidian/45 backdrop-blur-md border-y border-moonlitSilver/35 text-etherealWhite font-cinzel text-[11px] sm:text-xs font-normal tracking-[0.34em] uppercase shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
-                <span class="w-1.5 h-1.5 rotate-45 bg-moonlitSilver/75"></span>
+            <div id="site-hero-banner" class="paper-unfold inline-flex items-center space-x-4 mb-6 px-8 sm:px-11 py-2 bg-obsidian/55 backdrop-blur-md border-y border-moonlitSilver/35 text-etherealWhite font-cinzel text-[10px] sm:text-xs font-normal tracking-[0.34em] uppercase shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
+                <span class="w-1.5 h-1.5 rotate-45 bg-moonlitSilver/80"></span>
                 <span>Cherished Beyond Time.</span>
-                <span class="w-1.5 h-1.5 rotate-45 bg-moonlitSilver/75"></span>
+                <span class="w-1.5 h-1.5 rotate-45 bg-moonlitSilver/80"></span>
             </div>
 
             <h1 id="site-hero-title" class="hidden"></h1>
             <p id="site-hero-subtitle" class="hidden"></p>
 
-            <div class="paper-unfold flex flex-col sm:flex-row items-center justify-center gap-5" style="transition-delay: 120ms;">
-                <a href="#catalogue" class="btn-gold-primary w-full sm:w-auto px-10 py-4 font-cinzel text-xs font-extrabold tracking-[0.22em] hover:-translate-y-0.5 flex items-center justify-center space-x-3">
+            <div class="paper-unfold flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay: 120ms;">
+                <a href="#catalogue" class="btn-gold-primary w-full sm:w-auto px-10 py-3.5 font-cinzel text-xs font-extrabold tracking-[0.22em] hover:-translate-y-0.5 flex items-center justify-center space-x-3">
                     <span>UNROLL CATALOGUE</span>
                     <i class="fa-solid fa-arrow-down text-xs animate-bounce text-obsidian"></i>
                 </a>
-                <a href="#alchemy" class="btn-silver-secondary w-full sm:w-auto px-10 py-4 font-cinzel text-xs font-medium tracking-[0.22em] text-center">
+                <a href="#alchemy" class="btn-silver-secondary w-full sm:w-auto px-10 py-3.5 font-cinzel text-xs font-medium tracking-[0.22em] text-center">
                     THE ALCHEMY SCROLL
                 </a>
             </div>
-
-            <!-- Cathedral Stone & Etched Silver Pillar Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mt-20 text-left">
-                <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 relative" data-delay="100">
-                    <div class="paper-sheen"></div>
-                    <div class="paper-corner-curl"></div>
-                    <div class="font-cinzel font-medium text-antiqueSilver text-[11px] mb-2 tracking-[0.26em]">01 &middot; EXTRAIT DE PARFUM</div>
-                    <h3 class="font-cinzel font-medium text-lg text-silver-metal tracking-wider mb-2">35% Pure Concentration</h3>
-                    <p class="text-xs text-antiqueSilver/90 leading-relaxed">Macerated for 120 days in seasoned casks to command an enduring, tailoring-grade sillage from morning court to midnight study.</p>
-                </div>
-                <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 relative" data-delay="200">
-                    <div class="paper-sheen"></div>
-                    <div class="paper-corner-curl"></div>
-                    <div class="font-cinzel font-medium text-antiqueSilver text-[11px] mb-2 tracking-[0.26em]">02 &middot; MAYFAIR &amp; SAVILE HERITAGE</div>
-                    <h3 class="font-cinzel font-medium text-lg text-silver-metal tracking-wider mb-2">Aristocratic Accords</h3>
-                    <p class="text-xs text-antiqueSilver/90 leading-relaxed">Rare Speyside malt, English bridle leather, Florentine iris, and Royal Assam Oud composed with timeless British restraint.</p>
-                </div>
-                <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 relative" data-delay="300">
-                    <div class="paper-sheen"></div>
-                    <div class="paper-corner-curl"></div>
-                    <div class="font-cinzel font-medium text-antiqueSilver text-[11px] mb-2 tracking-[0.26em]">03 &middot; OBSIDIAN CRYSTAL FLACON</div>
-                    <h3 class="font-cinzel font-medium text-lg text-silver-metal tracking-wider mb-2">Photon Shielding</h3>
-                    <p class="text-xs text-antiqueSilver/90 leading-relaxed">Encased in heavy, hand-polished UV-obsidian crystal flacons to prevent photo-oxidation of rare botanical absolutes.</p>
-                </div>
-            </div>
         </div>
     </section>
+
+    <!-- Cathedral Stone & Etched Silver Pillar Cards (Cleanly Below Hero Artwork Fold) -->
+    <div class="relative z-10 px-6 pt-12 pb-6 bg-gradient-to-b from-[#0F1115] to-transparent">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-7 text-left">
+            <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 relative" data-delay="100">
+                <div class="paper-sheen"></div>
+                <div class="paper-corner-curl"></div>
+                <div class="font-cinzel font-medium text-antiqueSilver text-[11px] mb-2 tracking-[0.26em]">01 &middot; EXTRAIT DE PARFUM</div>
+                <h3 class="font-cinzel font-medium text-lg text-silver-metal tracking-wider mb-2">35% Pure Concentration</h3>
+                <p class="text-xs text-antiqueSilver/90 leading-relaxed">Macerated for 120 days in seasoned casks to command an enduring, tailoring-grade sillage from morning court to midnight study.</p>
+            </div>
+            <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 relative" data-delay="200">
+                <div class="paper-sheen"></div>
+                <div class="paper-corner-curl"></div>
+                <div class="font-cinzel font-medium text-antiqueSilver text-[11px] mb-2 tracking-[0.26em]">02 &middot; MAYFAIR &amp; SAVILE HERITAGE</div>
+                <h3 class="font-cinzel font-medium text-lg text-silver-metal tracking-wider mb-2">Aristocratic Accords</h3>
+                <p class="text-xs text-antiqueSilver/90 leading-relaxed">Rare Speyside malt, English bridle leather, Florentine iris, and Royal Assam Oud composed with timeless British restraint.</p>
+            </div>
+            <div class="paper-unfold paper-stack paper-card ribbed-paper text-moonlitSilver p-8 relative" data-delay="300">
+                <div class="paper-sheen"></div>
+                <div class="paper-corner-curl"></div>
+                <div class="font-cinzel font-medium text-antiqueSilver text-[11px] mb-2 tracking-[0.26em]">03 &middot; OBSIDIAN CRYSTAL FLACON</div>
+                <h3 class="font-cinzel font-medium text-lg text-silver-metal tracking-wider mb-2">Photon Shielding</h3>
+                <p class="text-xs text-antiqueSilver/90 leading-relaxed">Encased in heavy, hand-polished UV-obsidian crystal flacons to prevent photo-oxidation of rare botanical absolutes.</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Product Catalogue Section -->
     <section id="catalogue" class="py-24 px-6 bg-transparent relative border-t border-moonlitSilver/12">
