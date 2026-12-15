@@ -95,6 +95,9 @@ export function resolveCookieDomain(env: Env, requestHostname?: string): string 
     return env.COOKIE_DOMAIN.trim();
   }
   const host = (requestHostname || '').toLowerCase();
+  if (host === 'mortglay.com' || host.endsWith('.mortglay.com')) {
+    return 'mortglay.com';
+  }
   if (host === 'vatsom.in' || host.endsWith('.vatsom.in')) {
     return 'vatsom.in';
   }

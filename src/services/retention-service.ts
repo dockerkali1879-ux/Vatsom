@@ -637,7 +637,7 @@ export async function processNotificationOutboxBatch(
       const rendered = renderNotificationEmail(job.template_name, job.payload);
       const dispatchResult = await dispatchEmailViaProvider(env, {
         to: job.recipient_email,
-        from: env.EMAIL_FROM_ADDRESS || 'atelier@vatsom.in',
+        from: env.EMAIL_FROM_ADDRESS || 'atelier@mortglay.com',
         subject: rendered.subject,
         html: rendered.html,
         text: rendered.text,

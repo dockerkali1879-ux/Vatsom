@@ -46,10 +46,10 @@ name = "vatsom-ecommerce-worker-staging"
 [env.staging.vars]
 ENVIRONMENT = "staging"
 API_VERSION = "v1"
-APP_ORIGIN = "https://vatsom-ecommerce-worker-staging.dockerkali1879.workers.dev,https://staging.vatsom.in"
-ADMIN_ORIGIN = "https://vatsom-ecommerce-worker-staging.dockerkali1879.workers.dev,https://admin-staging.vatsom.in"
-API_ORIGIN = "https://api-staging.vatsom.in"
-TURNSTILE_ALLOWED_HOSTNAMES = "vatsom-ecommerce-worker-staging.dockerkali1879.workers.dev,staging.vatsom.in,admin-staging.vatsom.in,localhost"
+APP_ORIGIN = "https://vatsom-ecommerce-worker-staging.dockerkali1879.workers.dev,https://staging.mortglay.com"
+ADMIN_ORIGIN = "https://vatsom-ecommerce-worker-staging.dockerkali1879.workers.dev,https://admin-staging.mortglay.com"
+API_ORIGIN = "https://api-staging.mortglay.com"
+TURNSTILE_ALLOWED_HOSTNAMES = "vatsom-ecommerce-worker-staging.dockerkali1879.workers.dev,staging.mortglay.com,admin-staging.mortglay.com,localhost"
 ENABLE_HSTS = "false"
 PRIVACY_POLICY_VERSION = "2026.11"
 COD_MAX_ORDER_PAISE = "5000000"
@@ -69,19 +69,19 @@ ADMIN_SESSION_TTL_SECONDS = "28800"
 [env.production]
 name = "vatsom-ecommerce-worker-prod"
 routes = [
-  { pattern = "vatsom.in", custom_domain = true },
-  { pattern = "www.vatsom.in", custom_domain = true },
-  { pattern = "api.vatsom.in", custom_domain = true },
-  { pattern = "admin.vatsom.in", custom_domain = true }
+  { pattern = "mortglay.com", custom_domain = true },
+  { pattern = "www.mortglay.com", custom_domain = true },
+  { pattern = "api.mortglay.com", custom_domain = true },
+  { pattern = "admin.mortglay.com", custom_domain = true }
 ]
 [env.production.vars]
 ENVIRONMENT = "production"
 API_VERSION = "v1"
-APP_ORIGIN = "https://vatsom.in"
-ADMIN_ORIGIN = "https://admin.vatsom.in"
-API_ORIGIN = "https://api.vatsom.in"
-COOKIE_DOMAIN = "vatsom.in"
-TURNSTILE_ALLOWED_HOSTNAMES = "vatsom.in,admin.vatsom.in"
+APP_ORIGIN = "https://mortglay.com"
+ADMIN_ORIGIN = "https://admin.mortglay.com"
+API_ORIGIN = "https://api.mortglay.com"
+COOKIE_DOMAIN = "mortglay.com"
+TURNSTILE_ALLOWED_HOSTNAMES = "mortglay.com,admin.mortglay.com"
 ENABLE_HSTS = "false"
 PRIVACY_POLICY_VERSION = "2026.11"
 COD_MAX_ORDER_PAISE = "5000000"

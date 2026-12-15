@@ -632,7 +632,7 @@
                     <span class="text-[10px] font-cinzel tracking-[0.25em] uppercase text-mutedGold font-bold block">GOOGLE IDENTITY VERIFICATION</span>
                     <h4 class="font-cinzel text-xl font-bold text-etherealWhite">Sign In to Seal COD Allocations &amp; Track Dispatches</h4>
                     <p class="text-xs text-antiqueSilver max-w-md mx-auto leading-relaxed">
-                        VATSOM uses verified Google accounts to protect your personal order ledger, saved Indian delivery addresses, and shipment tracking.
+                        MORTGLAY uses verified Google accounts to protect your personal order ledger, saved delivery addresses, and shipment tracking.
                     </p>
                     <div id="storefront-google-btn" class="flex justify-center min-h-[44px]"></div>
                 </div>
@@ -728,11 +728,11 @@
                             <div class="flex flex-wrap gap-4 text-xs text-antiqueSilver">
                                 <label class="flex items-center space-x-2 cursor-pointer">
                                     <input type="checkbox" id="cod-opt-table" class="accent-neonGold">
-                                    <span>VATSOM TABLE (Culinary &amp; Edible)</span>
+                                    <span>MORTGLAY NOCTURNAL (Reserve Extraits)</span>
                                 </label>
                                 <label class="flex items-center space-x-2 cursor-pointer">
                                     <input type="checkbox" id="cod-opt-atmosphere" class="accent-neonGold">
-                                    <span>VATSOM ATMOSPHERE (Aromatic)</span>
+                                    <span>MORTGLAY SARTORIAL (Eau de Parfum)</span>
                                 </label>
                                 <label class="flex items-center space-x-2 cursor-pointer">
                                     <input type="checkbox" id="cod-opt-collections" class="accent-neonGold">
@@ -768,16 +768,16 @@
                     <!-- TAB 4: MARKETING & RETENTION PREFERENCES -->
                     <form id="patron-prefs-view" onsubmit="savePatronPreferences(event)" class="hidden space-y-4">
                         <p class="text-xs text-antiqueSilver">
-                            Manage your explicit communication preferences across VATSOM divisions. Transactional order &amp; dispatch receipts are always delivered.
+                            Manage your explicit communication preferences across MORTGLAY collections. Transactional order &amp; dispatch receipts are always delivered.
                         </p>
                         <div class="space-y-2.5 p-4 bg-graphite/60 border border-antiqueSilver/15 text-xs text-moonlitSilver">
                             <label class="flex items-center space-x-2.5">
                                 <input type="checkbox" id="pref-table" class="accent-neonGold">
-                                <span class="font-semibold">VATSOM TABLE — Culinary &amp; Cold-Pressed Edible Oils</span>
+                                <span class="font-semibold">MORTGLAY NOCTURNAL — Reserve Extraits &amp; Private Allocations</span>
                             </label>
                             <label class="flex items-center space-x-2.5">
                                 <input type="checkbox" id="pref-atmosphere" class="accent-neonGold">
-                                <span class="font-semibold">VATSOM ATMOSPHERE — Rare Aromatic Distillations</span>
+                                <span class="font-semibold">MORTGLAY SARTORIAL — Rare Parfums &amp; Limited Releases</span>
                             </label>
                             <label class="flex items-center space-x-2.5">
                                 <input type="checkbox" id="pref-collections" class="accent-neonGold">
@@ -1025,16 +1025,16 @@
                 <div class="absolute top-0 right-0 z-20 bg-obsidian/90 shadow-xl border-l border-b border-antiqueSilver/35 flex items-center justify-center" style="width: 48px; height: 80px;" aria-hidden="true">
                     <img src="origami/mortglay_sword.png" alt="" class="object-contain opacity-95" style="height: 56px; width: auto; filter: drop-shadow(0 0 6px rgba(255,255,255,0.28));">
                 </div>
-                <span class="text-antiqueSilver font-cinzel text-[11px] tracking-[0.34em] uppercase font-medium block mb-2 pr-12">THE VATSOM MANIFESTO</span>
+                <span class="text-antiqueSilver font-cinzel text-[11px] tracking-[0.34em] uppercase font-medium block mb-2 pr-12">THE MORTGLAY MANIFESTO</span>
                 <h3 id="site-manifesto-title" class="font-cinzel text-3xl font-normal text-silver-metal tracking-wide mb-6 leading-tight pr-10">Where British Sartorial Heritage Meets Haute Parfumerie</h3>
                 <p id="site-manifesto-p1" class="text-sm text-antiqueSilver leading-relaxed mb-6 font-sans">
-                    Vatsom was founded on the conviction that a gentleman&rsquo;s fragrance should carry the same quiet authority as a bespoke Savile Row overcoat. Rejecting ephemeral synthetic trends, our parfumiers compose exclusively with high-concentration natural extraits and aged resins.
+                    Mortglay was founded on the conviction that a gentleman&rsquo;s fragrance should carry the same quiet authority as a bespoke Savile Row overcoat. Rejecting ephemeral synthetic trends, our parfumiers compose exclusively with high-concentration natural extraits and aged resins.
                 </p>
                 <p id="site-manifesto-p2" class="text-sm text-antiqueSilver leading-relaxed font-sans mb-6">
                     Every flacon is a private heirloom—cherished beyond time, evolving on skin from crisp morning tailoring to wood-panelled midnight chambers.
                 </p>
                 <div class="pt-4 border-t border-antiqueSilver/15 flex items-center justify-between text-xs font-gothic italic text-ashGrey">
-                    <span>Inscribed at the Vatsom Mayfair Atelier</span>
+                    <span>Inscribed at the Mortglay Mayfair Atelier</span>
                     <span class="font-cinzel not-italic font-bold text-moonlitSilver tracking-widest">EDITION NO. IV-2026</span>
                 </div>
             </div>
@@ -1107,7 +1107,7 @@
         </div>
 
         <div class="max-w-7xl mx-auto pt-8 border-t border-antiqueSilver/12 flex flex-col sm:flex-row items-center justify-between text-xs text-ashGrey">
-            <p>&copy; 2026 VATSOM Haute Parfumerie. Cherished Beyond Time. All rights reserved.</p>
+            <p>&copy; 2026 MORTGLAY Haute Parfumerie. Cherished Beyond Time. All rights reserved.</p>
             <div class="flex space-x-6 mt-4 sm:mt-0">
                 <a href="#" class="hover:text-etherealWhite transition-colors">Privacy Policy</a>
                 <a href="#" class="hover:text-etherealWhite transition-colors">Terms of Allocation</a>
@@ -2060,6 +2060,12 @@
         function resolveStorefrontApiBase() {
             if (window.VATSOM_API_BASE) return String(window.VATSOM_API_BASE).replace(/\/+$/, '');
             const host = ((window.location && window.location.hostname) || '').toLowerCase();
+            if (host === 'mortglay.com' || host === 'www.mortglay.com') {
+                return 'https://api.mortglay.com';
+            }
+            if (host === 'staging.mortglay.com') {
+                return 'https://api-staging.mortglay.com';
+            }
             if (host === 'vatsom.in' || host === 'www.vatsom.in') {
                 return 'https://api.vatsom.in';
             }
@@ -2331,7 +2337,7 @@
                          <i class="fa-solid fa-truck-fast text-goldenGlow mr-1"></i>
                          <strong class="text-etherealWhite">${o.tracking.courierName}</strong> &bull; AWB: <span class="font-cinzel font-bold text-goldenGlow">${o.tracking.awbNumber}</span> &bull; State: ${o.tracking.currentShipmentState}
                        </div>`
-                    : `<div class="mt-2 pt-2 border-t border-antiqueSilver/12 text-[11px] font-gothic italic text-ashGrey">Awaiting courier AWB inscription from the Vatsom Chancery.</div>`;
+                    : `<div class="mt-2 pt-2 border-t border-antiqueSilver/12 text-[11px] font-gothic italic text-ashGrey">Awaiting courier AWB inscription from the Mortglay Chancery.</div>`;
                 return `
                     <div class="p-4 bg-graphite/65 border border-antiqueSilver/20 space-y-1.5">
                         <div class="flex items-center justify-between">
@@ -2494,7 +2500,7 @@
                 waxSealBadge.classList.remove('hidden');
                 showToast(
                     `Order ${createdOrder.orderId} Sealed in Wax`,
-                    `Authoritative COD Total: $${Number(createdOrder.total).toFixed(2)}. Dispatched to Vatsom Atelier.`
+                    `Authoritative COD Total: $${Number(createdOrder.total).toFixed(2)}. Dispatched to Mortglay Atelier.`
                 );
                 cart = [];
                 saveConvenienceCart();

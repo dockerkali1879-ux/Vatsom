@@ -101,14 +101,15 @@ export default {
     const method = request.method.toUpperCase();
     const requestOrigin = request.headers.get('origin');
 
-    // Permanent 301 redirect from www.vatsom.in -> https://vatsom.in
-    if (hostname === 'www.vatsom.in') {
+    // Permanent 301 redirect from www.<domain> -> apex <domain>
+    if (hostname === 'www.mortglay.com' || hostname === 'www.vatsom.in') {
+      const targetApex = hostname === 'www.mortglay.com' ? 'mortglay.com' : 'vatsom.in';
       const secHeaders = buildSecurityHeaders(env, requestOrigin);
       return new Response(null, {
         status: 301,
         headers: {
           ...secHeaders,
-          Location: `https://vatsom.in${url.pathname}${url.search}`,
+          Location: `https://${targetApex}${url.pathname}${url.search}`,
           'Cache-Control': 'public, max-age=3600'
         }
       });
@@ -128,11 +129,21 @@ export default {
       });
     }
 
-    const isDedicatedApiHost = hostname === 'api.vatsom.in' || hostname === 'api-staging.vatsom.in';
+    const isDedicatedApiHost =
+      hostname === 'api.mortglay.com' ||
+      hostname === 'api-staging.mortglay.com' ||
+      hostname === 'api.vatsom.in' ||
+      hostname === 'api-staging.vatsom.in';
     const isDedicatedAdminHost =
-      hostname === 'admin.vatsom.in' || hostname === 'admin-staging.vatsom.in';
+      hostname === 'admin.mortglay.com' ||
+      hostname === 'admin-staging.mortglay.com' ||
+      hostname === 'admin.vatsom.in' ||
+      hostname === 'admin-staging.vatsom.in';
     const isStorefrontCustomDomain =
-      hostname === 'vatsom.in' || hostname === 'staging.vatsom.in';
+      hostname === 'mortglay.com' ||
+      hostname === 'staging.mortglay.com' ||
+      hostname === 'vatsom.in' ||
+      hostname === 'staging.vatsom.in';
 
     try {
       // Enforce Cloudflare Access JWT verification at the perimeter for all requests to admin.vatsom.in
