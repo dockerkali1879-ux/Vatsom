@@ -372,7 +372,7 @@
     <!-- Notification Toast (Brushed Silver & Obsidian Slip) -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 rotate-2 opacity-0 pointer-events-none transition-all duration-500 cubic-bezier(0.22,1,0.36,1) ribbed-paper text-etherealWhite px-6 py-4 shadow-2xl border-l-4 border-neonGold flex items-center space-x-4">
         <div class="w-9 h-9 rounded-full bg-obsidian border border-mutedGold/50 text-neonGold flex items-center justify-center shrink-0 shadow">
-            <i class="fa-solid fa-feather-pointed text-sm"></i>
+            <img src="origami/mortglay_sword.png" alt="Mortglay Emblem" class="h-6 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,255,255,0.28)]">
         </div>
         <div>
             <p class="font-cinzel font-bold text-sm tracking-wider text-etherealWhite" id="toast-title">Inscribed on Slip</p>
@@ -386,9 +386,9 @@
     <!-- Cart Drawer (3D Folded Brushed-Silver Obsidian Slip) -->
     <div id="cart-drawer" data-lenis-prevent class="drawer-closed fixed top-0 right-0 h-full w-full max-w-md ribbed-paper text-moonlitSilver z-50 shadow-2xl flex flex-col border-l border-antiqueSilver/25">
         <!-- Drawer Header -->
-        <div class="p-6 border-b border-antiqueSilver/15 flex items-center justify-between bg-obsidian/70 relative">
+        <div class="p-6 border-b border-antiqueSilver/15 flex items-center justify-between bg-obsidian/70 relative z-20">
             <div class="flex items-center space-x-3">
-                <i class="fa-solid fa-scroll text-xl text-mutedGold"></i>
+                <img src="origami/mortglay_sword.png" alt="Mortglay Sword Emblem" class="h-8 w-auto object-contain opacity-95 drop-shadow-[0_0_8px_rgba(255,255,255,0.28)]">
                 <div>
                     <h3 class="font-cinzel text-xl font-bold tracking-widest leading-none text-etherealWhite">ORDER PARCHMENT</h3>
                     <span class="text-[10px] font-cinzel tracking-[0.2em] text-ashGrey uppercase">Atelier Allocation Slip</span>
@@ -404,9 +404,14 @@
             </div>
         </div>
 
-        <!-- Cart Items Container -->
-        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-antiqueSilver/12">
-            <!-- Dynamically populated -->
+        <!-- Cart Items Stage with Translucent Mortglay Sword Watermark -->
+        <div class="relative flex-1 flex flex-col overflow-hidden">
+            <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden z-0" aria-hidden="true">
+                <img src="origami/mortglay_sword.png" alt="" class="object-contain" style="height: 74%; max-height: 440px; width: auto; opacity: 0.14; filter: drop-shadow(0 0 24px rgba(255,255,255,0.14));">
+            </div>
+            <div id="cart-items" class="relative z-10 flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-antiqueSilver/12">
+                <!-- Dynamically populated -->
+            </div>
         </div>
 
         <!-- Wax Seal Stamp Feedback inside Drawer -->
@@ -610,7 +615,7 @@
         <div id="patron-modal-box" class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto ribbed-paper text-moonlitSilver shadow-2xl border border-antiqueSilver/25 transform scale-95 translate-y-4 transition-all duration-300">
             <div class="sticky top-0 z-20 px-6 sm:px-8 py-5 bg-obsidian/92 backdrop-blur-sm border-b border-antiqueSilver/15 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
-                    <i class="fa-regular fa-compass text-lg text-moonlitSilver"></i>
+                    <img src="origami/mortglay_sword.png" alt="Mortglay Sword Emblem" class="h-8 w-auto object-contain opacity-95 drop-shadow-[0_0_8px_rgba(255,255,255,0.28)]">
                     <div>
                         <h3 id="patron-modal-heading" class="font-cinzel text-lg sm:text-xl font-bold tracking-widest leading-none text-etherealWhite">PATRON LEDGER &amp; COD DISPATCH</h3>
                         <span id="patron-modal-sub" class="text-[10px] font-cinzel tracking-[0.2em] text-ashGrey uppercase">Verified Identity &bull; Allocations &bull; Tracking</span>
@@ -1018,7 +1023,7 @@
                 <div class="paper-sheen"></div>
                 <div class="paper-corner-curl"></div>
                 <div class="absolute -top-4 -right-4 w-12 h-12 bg-obsidian/90 shadow-xl border border-antiqueSilver/35 flex items-center justify-center" aria-hidden="true">
-                    <span class="w-2.5 h-2.5 rotate-45 border border-moonlitSilver/75"></span>
+                    <img src="origami/mortglay_sword.png" alt="" class="h-8 w-auto object-contain opacity-90 drop-shadow-[0_0_6px_rgba(255,255,255,0.28)]">
                 </div>
                 <span class="text-antiqueSilver font-cinzel text-[11px] tracking-[0.34em] uppercase font-medium block mb-2">THE VATSOM MANIFESTO</span>
                 <h3 id="site-manifesto-title" class="font-cinzel text-3xl font-normal text-silver-metal tracking-wide mb-6 leading-tight">Where British Sartorial Heritage Meets Haute Parfumerie</h3>
@@ -1142,7 +1147,7 @@
                 6: { bg1: '#180f16', bg2: '#050305', glow: '#a96888', liquid: '#52233b', cap: '#111111', roman: 'VI', crest: 'BLACK ORCHID & PLUM' }
             };
             const pal = palettes[pid] || palettes[1];
-            const safeTitle = escapeSvgXml(String(product?.name || 'VATSOM').toUpperCase().slice(0, 18));
+            const safeTitle = escapeSvgXml(String(product?.name || 'MORTGLAY').toUpperCase().slice(0, 18));
             const safeCrest = escapeSvgXml(pal.crest);
             const safeRoman = escapeSvgXml(pal.roman);
             const safeVol = escapeSvgXml(product?.volume || '100ml');
@@ -1169,7 +1174,7 @@
                     <rect x="236" y="182" width="128" height="142" fill="#f4f1ea" stroke="url(#gold-${cacheKey})" stroke-width="2"/>
                     <rect x="241" y="187" width="118" height="132" fill="none" stroke="#121212" stroke-opacity="0.28" stroke-width="0.8"/>
                     <text x="300" y="210" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="9" font-weight="700" fill="#7c1d1d" letter-spacing="3">FOLIO ${safeRoman}</text>
-                    <text x="300" y="234" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="14" font-weight="800" fill="#121212" letter-spacing="4">VATSOM</text>
+                    <text x="300" y="234" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="800" fill="#121212" letter-spacing="3.2">MORTGLAY</text>
                     <line x1="262" y1="244" x2="338" y2="244" stroke="#c5a059" stroke-width="1"/>
                     <text x="300" y="266" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="11" font-weight="700" fill="#121212" letter-spacing="2.2">${safeTitle}</text>
                     <text x="300" y="284" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="7.5" fill="#4a4338">${safeCrest}</text>
@@ -1196,14 +1201,19 @@
                 <g transform="translate(0, 8)">
                     <rect x="176" y="88" width="248" height="248" rx="4" fill="#f4f1ea" stroke="url(#gold-${cacheKey})" stroke-width="2.5"/>
                     <rect x="186" y="98" width="228" height="228" fill="none" stroke="#121212" stroke-opacity="0.25" stroke-width="1"/>
-                    <text x="300" y="134" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="10" font-weight="700" fill="#7c1d1d" letter-spacing="3.5">VATSOM MAYFAIR ARCHIVE</text>
+                    <text x="300" y="134" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="9.5" font-weight="700" fill="#7c1d1d" letter-spacing="3">MORTGLAY MAYFAIR ARCHIVE</text>
                     <text x="300" y="162" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="17" font-weight="800" fill="#121212" letter-spacing="4">${safeTitle}</text>
                     <line x1="220" y1="176" x2="380" y2="176" stroke="#c5a059" stroke-width="1.2"/>
                     <text x="300" y="202" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10" fill="#2b2620">${heartBase}</text>
                     <text x="300" y="224" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="8.5" font-weight="700" fill="#121212" letter-spacing="2">${safeExtraction}</text>
                     <circle cx="300" cy="278" r="28" fill="#7c1d1d" stroke="url(#gold-${cacheKey})" stroke-width="2"/>
                     <circle cx="300" cy="278" r="21" fill="none" stroke="#c5a059" stroke-opacity="0.55" stroke-width="0.9"/>
-                    <polygon points="286,271 294,265 300,276 306,265 314,271 308,269 300,289 292,269" fill="url(#gold-${cacheKey})"/>
+                    <g fill="url(#gold-${cacheKey})">
+                        <circle cx="300" cy="262" r="2.6"/>
+                        <rect x="298.8" y="264.5" width="2.4" height="6.5"/>
+                        <rect x="291.5" y="270.2" width="17" height="2.4" rx="1"/>
+                        <polygon points="298.2,272.6 301.8,272.6 300,295.5"/>
+                    </g>
                     <text x="300" y="384" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="11" font-weight="700" fill="#c5a059" letter-spacing="3">HAND-NUMBERED WAX SEAL</text>
                     <text x="300" y="405" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10" fill="#f4f1ea" opacity="0.78">Cherished Beyond Time - ${safeVol} Flacon</text>
                 </g>`;
@@ -1237,18 +1247,18 @@
             return uri;
         }
 
-        // First Catalogue: Buddha, Sovereign, Kama, Wanderer, Creator, Enchantress
+        // First Catalogue: Exile, Josian, Arrundel, Reckoning, Heir, Wyrm
         const products = [
             {
                 id: 1,
-                name: "Buddha",
+                name: "Exile",
                 category: "Extrait de Parfum • 34%",
                 filterTag: "Aromatic",
                 price: 245.00,
                 volume: "100ml",
                 notes: "Sacred Mysore Sandalwood | Himalayan White Tea, Silver Frankincense & Lotus Root",
                 description: "Stillness amidst empire—creamy aged Mysore sandalwood, steamed silver-needle white tea, and meditative temple frankincense.",
-                longDescription: "Conceived as an oasis of absolute composure for the gentleman of affairs, Buddha opens with cool Himalayan white tea and dew-kissed lotus before settling into forty-year aged Mysore sandalwood, Somalian silver frankincense, and dry cashmere musk. A study in quiet, unshakeable authority.",
+                longDescription: "Conceived as an oasis of absolute composure for the gentleman of affairs, Exile opens with cool Himalayan white tea and dew-kissed lotus before settling into forty-year aged Mysore sandalwood, Somalian silver frankincense, and dry cashmere musk. A study in quiet, unshakeable authority.",
                 origin: "Mayfair & Himalayan Foothills",
                 extraction: "34% Extrait • Sandalwood Heart Maceration",
                 ritual: "Mist once over the collar bone and wrists at dawn to anchor the mind in sovereign stillness.",
@@ -1258,14 +1268,14 @@
             },
             {
                 id: 2,
-                name: "Sovereign",
+                name: "Josian",
                 category: "Pure Parfum • 38%",
                 filterTag: "Edible",
                 price: 290.00,
                 volume: "100ml",
                 notes: "Royal Assam Agarwood | 18-Year Speyside Malt, English Bridle Leather & Ambergris",
                 description: "Commanding, ceremonial, and unmistakably regal—vintage single malt and hand-stitched saddle leather wrapped around dark agarwood.",
-                longDescription: "Composed in homage to the wood-panelled state rooms of Whitehall and St. James’s, Sovereign unites wild-harvested Assam agarwood with 18-year Speyside single malt, supple English bridle leather, and maritime grey ambergris. Macerated for 120 days in charred oak casks.",
+                longDescription: "Composed in homage to the wood-panelled state rooms of Whitehall and St. James’s, Josian unites wild-harvested Assam agarwood with 18-year Speyside single malt, supple English bridle leather, and maritime grey ambergris. Macerated for 120 days in charred oak casks.",
                 origin: "St. James’s, London",
                 extraction: "38% Pure Parfum • 120-Day Oak Cask",
                 ritual: "Apply to the collar bone and inside the lapel of a bespoke wool overcoat thirty minutes before formal evening engagements.",
@@ -1275,14 +1285,14 @@
             },
             {
                 id: 3,
-                name: "Kama",
+                name: "Arrundel",
                 category: "Extrait de Parfum • 36%",
                 filterTag: "Edible",
                 price: 265.00,
                 volume: "100ml",
                 notes: "Crimson Damask Rose & Saffron | Dark Cacao, Red Amber, Vanilla Absolute & Oud",
                 description: "Intoxicating nocturnal magnetism—spiced Kashmiri saffron and dark roasted cacao entwined with velvet crimson rose and warm skin musk.",
-                longDescription: "An opulent after-hours elixir designed for candlelit intimacy, Kama weaves fiery Kashmiri saffron threads and crushed cardamom into a heart of nocturnal Damask rose absolute, bitter Peruvian cacao, and molten red amber. Hypnotic, warm, and impossibly magnetic.",
+                longDescription: "An opulent after-hours elixir designed for candlelit intimacy, Arrundel weaves fiery Kashmiri saffron threads and crushed cardamom into a heart of nocturnal Damask rose absolute, bitter Peruvian cacao, and molten red amber. Hypnotic, warm, and impossibly magnetic.",
                 origin: "Knightsbridge, London & Kashmir",
                 extraction: "36% Extrait • Warm Resin Enfleurage",
                 ritual: "Anoint pulse points at the throat and wrists prior to late-evening rendezvous.",
@@ -1292,14 +1302,14 @@
             },
             {
                 id: 4,
-                name: "Wanderer",
+                name: "Reckoning",
                 category: "Eau de Parfum Intense • 28%",
                 filterTag: "Aromatic",
                 price: 220.00,
                 volume: "100ml",
                 notes: "Scottish Highland Peat & Sea Salt | Driftwood, Crushed Juniper, Vetiver & Rain",
                 description: "Untamed coastlines and windswept moors—bracing Atlantic sea spray, wild juniper berry, and smoky Highland birch tar.",
-                longDescription: "For the gentleman drawn to uncharted horizons, Wanderer captures the raw poetry of the Scottish Hebrides. Crisp Atlantic sea salt, crushed juniper, and rain-soaked limestone give way to charred driftwood, smoky Highland peat, and deep Haitian vetiver root.",
+                longDescription: "For the gentleman drawn to uncharted horizons, Reckoning captures the raw poetry of the Scottish Hebrides. Crisp Atlantic sea salt, crushed juniper, and rain-soaked limestone give way to charred driftwood, smoky Highland peat, and deep Haitian vetiver root.",
                 origin: "Scottish Hebrides & Mayfair",
                 extraction: "28% EDP Intense • Smoked Timber Ageing",
                 ritual: "Spray generously across throat and tweed or wax-cotton outerwear before stepping into the elements.",
@@ -1309,14 +1319,14 @@
             },
             {
                 id: 5,
-                name: "Creator",
+                name: "Heir",
                 category: "Eau de Parfum Intense • 30%",
                 filterTag: "Aromatic",
                 price: 235.00,
                 volume: "100ml",
                 notes: "Florentine Orris Butter & Black Ink | Virgin Cedar Shavings, Bergamot & Papyrus",
                 description: "The architect’s study at midnight—crisp Calabrian bergamot, dry cedarwood shavings, antique parchment, and metallic fountain ink.",
-                longDescription: "Dedicated to polymaths, visionaries, and master craftsmen, Creator blends electric Calabrian bergamot and black pepper with three-year aged Florentine iris butter, freshly planed Virginia cedarwood, smoked papyrus reed, and a distinct mineral ink accord.",
+                longDescription: "Dedicated to polymaths, visionaries, and master craftsmen, Heir blends electric Calabrian bergamot and black pepper with three-year aged Florentine iris butter, freshly planed Virginia cedarwood, smoked papyrus reed, and a distinct mineral ink accord.",
                 origin: "Savile Row, London",
                 extraction: "30% EDP Intense • Cold Orris Tincture",
                 ritual: "Mist onto French cuffs and collar bone before entering the studio or boardroom.",
@@ -1326,14 +1336,14 @@
             },
             {
                 id: 6,
-                name: "Enchantress",
+                name: "Wyrm",
                 category: "Extrait de Parfum • 35%",
                 filterTag: "Edible",
                 price: 275.00,
                 volume: "100ml",
                 notes: "Black Orchid & Night-Blooming Jasmine | Forbidden Plum, Smoked Benzoin & Patchouli",
                 description: "Mysterious, spellbinding, and velvet-draped—dark liqueur-soaked plum and nocturnal jasmine over smoky Siam benzoin.",
-                longDescription: "A silhouette of pure fascination in a smoke-filled Mayfair salon, Enchantress opens with dark mirabelle plum and narcotic night-blooming jasmine before surrendering to black velvet orchid, aged Indonesian patchouli leaf, and resinous Siam benzoin.",
+                longDescription: "A silhouette of pure fascination in a smoke-filled Mayfair salon, Wyrm opens with dark mirabelle plum and narcotic night-blooming jasmine before surrendering to black velvet orchid, aged Indonesian patchouli leaf, and resinous Siam benzoin.",
                 origin: "Mayfair, London & Grasse",
                 extraction: "35% Extrait • Subterranean Amphora Curing",
                 ritual: "One measured mist at the nape of the neck and across evening silk or velvet lapels.",
@@ -1897,10 +1907,9 @@
 
             if (cart.length === 0) {
                 cartItemsContainer.innerHTML = `
-                    <div class="text-center py-16 text-antiqueSilver">
-                        <i class="fa-solid fa-scroll text-4xl mb-3 text-ashGrey/60"></i>
+                    <div class="text-center py-20 text-antiqueSilver">
                         <p class="font-cinzel text-sm font-bold text-etherealWhite">Your order parchment is blank.</p>
-                        <p class="text-sm mt-1 font-gothic italic text-antiqueSilver">Select an elixir from the vault to inscribe your allocation.</p>
+                        <p class="text-sm mt-1.5 font-gothic italic text-antiqueSilver">Select an elixir from the vault to inscribe your allocation.</p>
                     </div>
                 `;
                 return;
