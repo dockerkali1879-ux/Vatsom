@@ -33,15 +33,15 @@ export function buildSecurityHeaders(env: Env, requestOrigin?: string | null): R
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
     'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
-    // CSP compatible with existing VATSOM frontend (Tailwind CDN, Lenis, Three.js r128, Google Fonts, FontAwesome, Google Identity Services, Turnstile)
+    // CSP compatible with existing Mortglay frontend (Tailwind, Lenis, Three.js r128, Google Fonts, FontAwesome, Google Identity Services, Turnstile, Google Tag)
     'Content-Security-Policy': [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://accounts.google.com https://challenges.cloudflare.com",
+      "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://accounts.google.com https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://accounts.google.com",
       "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:",
       "img-src 'self' data: blob: https:",
-      "frame-src https://accounts.google.com https://challenges.cloudflare.com",
-      `connect-src 'self'${connectSrcApi} https://accounts.google.com https://challenges.cloudflare.com`
+      "frame-src https://accounts.google.com https://challenges.cloudflare.com https://www.googletagmanager.com",
+      `connect-src 'self'${connectSrcApi} https://accounts.google.com https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net`
     ].join('; ')
   };
 
