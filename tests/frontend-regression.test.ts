@@ -126,4 +126,22 @@ describe('VATSOM Frontend Preservation & Regression Suite', () => {
     expect(mig3).toContain('CREATE ROLE vatsom_app_runtime');
     expect(mig3).toContain('REVOKE CREATE ON SCHEMA public FROM PUBLIC');
   });
+
+  it('11. Protects all required Mortglay production custom domains and origins in wrangler.toml', () => {
+    const wrangler = readFileSync(join(ROOT, 'wrangler.toml'), 'utf8');
+    const prodSection = wrangler.slice(wrangler.indexOf('[env.production]'));
+
+    for (const host of [
+      'mortglay.com',
+      'www.mortglay.com',
+      'api.mortglay.com',
+      'admin.mortglay.com'
+    ]) {
+      expect(prodSection).toContain(`pattern = "${host}", custom_domain = true`);
+    }
+    expect(prodSection).toContain('APP_ORIGIN = "https://mortglay.com"');
+    expect(prodSection).toContain('ADMIN_ORIGIN = "https://admin.mortglay.com"');
+    expect(prodSection).toContain('API_ORIGIN = "https://api.mortglay.com"');
+    expect(prodSection).toContain('COOKIE_DOMAIN = "mortglay.com"');
+  });
 });

@@ -1,0 +1,25 @@
+name: Mortglay External Availability Monitor
+
+on:
+  schedule:
+    # Runs every 15 minutes from GitHub's external cloud network
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  availability:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify production hostname guard
+        run: node scripts/verify-production-routes.mjs
+
+      - name: Run external DNS, HTTPS, API & asset probes
+        run: node scripts/check-availability.mjs

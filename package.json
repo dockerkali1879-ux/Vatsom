@@ -10,7 +10,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "sync:assets": "node scripts/sync-assets.mjs"
+    "sync:assets": "node scripts/sync-assets.mjs",
+    "verify:routes": "node scripts/verify-production-routes.mjs",
+    "monitor:live": "node scripts/check-availability.mjs",
+    "deploy:stage-prod": "npm run build && npm test && npm run verify:routes && npx wrangler versions upload --env production",
+    "deploy:promote": "npx wrangler versions deploy --env production",
+    "deploy:rollback": "npx wrangler rollback --env production"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4",

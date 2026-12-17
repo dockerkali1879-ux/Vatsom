@@ -1,6 +1,6 @@
 import { generateSecureToken, sha256Hex } from './crypto';
-import { resolveDatabaseClient } from './db/client';
-import { NotFoundError, ValidationError } from './errors';
+import { isDatabaseConfigured, resolveDatabaseClient } from './db/client';
+import { AppError, NotFoundError, ValidationError } from './errors';
 import { buildSecurityHeaders, jsonError, jsonSuccess } from './response';
 import { verifyGoogleIdToken } from './security/google-auth';
 import { enforceRateLimits } from './security/rate-limit';
@@ -47,6 +47,13 @@ import {
   listPublicProducts,
   updateAdminProduct
 } from './services/product-service';
+import {
+  buildDegradedProductsResponse,
+  DEFAULT_SITE_CONTENT_FALLBACK,
+  PREVIEW_FALLBACK_CATALOGUE,
+  readEdgeCachedResponse,
+  writeEdgeCachedResponse
+} from './services/resilience';
 import {
   getCustomerMarketingPreferences,
   getNotificationOutboxMonitoring,
@@ -245,13 +252,22 @@ export default {
       // PUBLIC CONFIG & HEALTH (Available before DB connection resolution)
       // ======================================================================
       if (method === 'GET' && pathname === '/api/v1/health') {
+        const databaseConfigured = isDatabaseConfigured(env);
+        const authConfigured = Boolean(env.GOOGLE_CLIENT_ID && env.SESSION_SIGNING_SECRET);
+        const turnstileConfigured = Boolean(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY);
         return jsonSuccess(
           {
-            status: 'ok',
-            service: 'vatsom-ecommerce-worker',
+            status: databaseConfigured ? 'ok' : 'degraded',
+            service: 'mortglay-ecommerce-worker',
             environment: env.ENVIRONMENT || 'development',
             version: env.API_VERSION || 'v1',
-            databaseConfigured: Boolean(env.HYPERDRIVE?.connectionString || env.DATABASE_URL)
+            databaseConfigured,
+            checks: {
+              storefront: 'ok',
+              database: databaseConfigured ? 'configured' : 'not_configured',
+              auth: authConfigured ? 'configured' : 'not_configured',
+              turnstile: turnstileConfigured ? 'configured' : 'not_configured'
+            }
           },
           env,
           { requestOrigin }
@@ -268,10 +284,123 @@ export default {
           },
           env,
           {
-            cacheControl: 'public, max-age=300',
+            cacheControl: 'public, max-age=300, stale-while-revalidate=600',
             requestOrigin
           }
         );
+      }
+
+      // ======================================================================
+      // RESILIENT PUBLIC READ-ONLY CATALOGUE & SITE CONTENT
+      // Serves authoritative DB when configured, caches at Cloudflare Edge,
+      // and degrades to stale cache (on live outage) or preview fallback (when
+      // DB is not yet attached). Checkout & mutations ALWAYS fail closed.
+      // ======================================================================
+      if (method === 'GET' && pathname === '/api/v1/products') {
+        const divisionParam = url.searchParams.get('division')?.toUpperCase();
+        const division: Division | undefined =
+          divisionParam === 'TABLE' || divisionParam === 'ATMOSPHERE'
+            ? divisionParam
+            : undefined;
+        const page = Number(url.searchParams.get('page') || 1);
+        const limit = Number(url.searchParams.get('limit') || 24);
+        const cacheKeyUrl = `https://cache.mortglay.internal/api/v1/products?division=${division || 'ALL'}&page=${page}&limit=${limit}`;
+
+        if (!isDatabaseConfigured(env)) {
+          return buildDegradedProductsResponse(env, requestOrigin, { division, page, limit });
+        }
+
+        try {
+          const publicDb = resolveDatabaseClient(env);
+          const result = await listPublicProducts(publicDb, { division, page, limit });
+          const res = jsonSuccess(result.items, env, {
+            meta: { total: result.total, page: result.page, limit: result.limit, degraded: false },
+            cacheControl: 'public, max-age=60, stale-while-revalidate=300, stale-if-error=86400',
+            requestOrigin,
+            headers: { 'X-Mortglay-Catalogue-Mode': 'live' }
+          });
+          await writeEdgeCachedResponse(cacheKeyUrl, res, ctx);
+          return res;
+        } catch (err) {
+          const stale = await readEdgeCachedResponse(cacheKeyUrl);
+          if (stale) {
+            const headers = new Headers(stale.headers);
+            headers.set('X-Mortglay-Catalogue-Mode', 'stale-edge-cache');
+            return new Response(stale.body, { status: 200, headers });
+          }
+          throw err;
+        }
+      }
+
+      const publicProductSlugMatch = matchRoute('/api/v1/products/:slug', pathname);
+      if (method === 'GET' && publicProductSlugMatch) {
+        const slugOrId = publicProductSlugMatch.slug!;
+        const cacheKeyUrl = `https://cache.mortglay.internal/api/v1/products/${encodeURIComponent(slugOrId)}`;
+
+        if (!isDatabaseConfigured(env)) {
+          const fallback = PREVIEW_FALLBACK_CATALOGUE.find(
+            (p) => p.slug === slugOrId.toLowerCase() || String(p.id) === slugOrId
+          );
+          if (fallback) {
+            return jsonSuccess(fallback, env, {
+              meta: { degraded: true, source: 'preview-fallback' },
+              cacheControl: 'public, max-age=30',
+              requestOrigin,
+              headers: { 'X-Mortglay-Catalogue-Mode': 'degraded-fallback' }
+            });
+          }
+          throw new NotFoundError('Product not found.');
+        }
+
+        try {
+          const publicDb = resolveDatabaseClient(env);
+          const product = await getPublicProductBySlugOrId(publicDb, slugOrId);
+          const res = jsonSuccess(product, env, {
+            cacheControl: 'public, max-age=60, stale-while-revalidate=300, stale-if-error=86400',
+            requestOrigin,
+            headers: { 'X-Mortglay-Catalogue-Mode': 'live' }
+          });
+          await writeEdgeCachedResponse(cacheKeyUrl, res, ctx);
+          return res;
+        } catch (err) {
+          if (err instanceof AppError && err.statusCode < 500) {
+            throw err;
+          }
+          const stale = await readEdgeCachedResponse(cacheKeyUrl);
+          if (stale) {
+            const headers = new Headers(stale.headers);
+            headers.set('X-Mortglay-Catalogue-Mode', 'stale-edge-cache');
+            return new Response(stale.body, { status: 200, headers });
+          }
+          throw err;
+        }
+      }
+
+      if (method === 'GET' && pathname === '/api/v1/site-content') {
+        const cacheKeyUrl = 'https://cache.mortglay.internal/api/v1/site-content';
+
+        if (!isDatabaseConfigured(env)) {
+          return jsonSuccess(DEFAULT_SITE_CONTENT_FALLBACK, env, {
+            meta: { degraded: true, source: 'preview-fallback' },
+            cacheControl: 'public, max-age=30',
+            requestOrigin
+          });
+        }
+
+        try {
+          const publicDb = resolveDatabaseClient(env);
+          const content = await getSiteContent(publicDb);
+          const res = jsonSuccess(content, env, {
+            cacheControl: 'public, max-age=60, stale-while-revalidate=300, stale-if-error=86400',
+            requestOrigin
+          });
+          await writeEdgeCachedResponse(cacheKeyUrl, res, ctx);
+          return res;
+        } catch (err) {
+          const stale = await readEdgeCachedResponse(cacheKeyUrl);
+          if (stale) return stale;
+          throw err;
+        }
       }
 
       const db = resolveDatabaseClient(env);
@@ -295,34 +424,8 @@ export default {
       };
 
       // ======================================================================
-      // PUBLIC CATALOGUE & MEDIA ENDPOINTS
+      // PUBLIC MEDIA ENDPOINT
       // ======================================================================
-      if (method === 'GET' && pathname === '/api/v1/products') {
-        const divisionParam = url.searchParams.get('division')?.toUpperCase();
-        const division: Division | undefined =
-          divisionParam === 'TABLE' || divisionParam === 'ATMOSPHERE'
-            ? divisionParam
-            : undefined;
-        const page = Number(url.searchParams.get('page') || 1);
-        const limit = Number(url.searchParams.get('limit') || 24);
-
-        const result = await listPublicProducts(db, { division, page, limit });
-        return jsonSuccess(result.items, env, {
-          meta: { total: result.total, page: result.page, limit: result.limit },
-          cacheControl: 'public, max-age=60, stale-while-revalidate=120',
-          requestOrigin
-        });
-      }
-
-      const productSlugMatch = matchRoute('/api/v1/products/:slug', pathname);
-      if (method === 'GET' && productSlugMatch) {
-        const product = await getPublicProductBySlugOrId(db, productSlugMatch.slug!);
-        return jsonSuccess(product, env, {
-          cacheControl: 'public, max-age=60, stale-while-revalidate=120',
-          requestOrigin
-        });
-      }
-
       const mediaMatch = matchRoute('/api/v1/media/:id', pathname);
       if (method === 'GET' && mediaMatch) {
         const media = await getProductMediaBinary(db, mediaMatch.id!);
@@ -345,14 +448,6 @@ export default {
             ETag: etag,
             'X-Content-Type-Options': 'nosniff'
           }
-        });
-      }
-
-      if (method === 'GET' && pathname === '/api/v1/site-content') {
-        const content = await getSiteContent(db);
-        return jsonSuccess(content, env, {
-          cacheControl: 'public, max-age=60, stale-while-revalidate=120',
-          requestOrigin
         });
       }
 

@@ -90,6 +90,10 @@ export function setTestDatabaseOverride(db: DatabaseClient | null): void {
   customTestDbOverride = db;
 }
 
+export function isDatabaseConfigured(env: Env): boolean {
+  return Boolean(customTestDbOverride || env.HYPERDRIVE?.connectionString || env.DATABASE_URL);
+}
+
 export function resolveDatabaseClient(env: Env): DatabaseClient {
   if (customTestDbOverride) {
     return customTestDbOverride;
